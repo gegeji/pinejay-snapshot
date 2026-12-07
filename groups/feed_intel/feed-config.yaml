@@ -1,0 +1,45 @@
+# Read by the host fetcher orchestrator and the cron bootstrap.
+# Not identity — never put this in CLAUDE.local.md.
+
+awake_hours:
+  start: 8
+  end: 23
+
+# Cron expressions. Tier 1 is hourly-during-awake; Tier 2 is once at 22:00.
+tier1_cron: '0 8-23 * * *'
+tier2_cron: '0 22 * * *'
+
+# Sleep-hours fetcher slowdown factor (1 means same as awake; 6 means 1/6 frequency)
+quiet_hours_fetch_factor: 6
+
+# Number of in-pool items below which Tier 2 emits silent=true (no push)
+silent_threshold: 1
+
+# Fraction of briefing items reserved for "exploration slot" candidates
+exploration_ratio: 0.15
+
+# How old (days) an item can be before it's expired and excluded from new briefings
+max_post_age_days: 7
+
+# Cross-day dedup lookback window
+recent_briefings_lookback_days: 7
+
+# Minimum score an item must achieve before it is eligible to appear in a briefing.
+# Mirrors the in_pool threshold used by Tier 1 scoring; the HTTP endpoint
+# enforces this so that borderline items already promoted to the pool
+# (e.g. via time-sensitivity override) do not slip into emitable output
+# unless they also meet the score bar.
+score_floor: 7.0
+
+# How many leading digest items get one-tap γ feedback buttons (`N 👎/🔇/🌟`).
+# The rest are covered by the "回复 N 不看此类" reply fallback, so the keyboard
+# stays compact instead of a 33-row wall. Optional; host defaults to 12 if absent.
+feedbackButtonLimit: 12
+
+# γ→ranking loop: how many same-source γ taps within the window
+# before the host appends a `## 反馈自动追加` rule that Tier 1 reads next day.
+# 👎 needs more confirmation than 🌟 (down-weighting a source is more disruptive).
+# Optional; host defaults are 3 / 2 / 14.
+gammaNegSourceThreshold: 3
+gammaPosThreshold: 2
+gammaPromotionWindowDays: 14

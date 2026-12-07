@@ -1,0 +1,95 @@
+name: Typecheck
+
+# Runs only the TypeScript checks. It installs dependencies without lifecycle
+# scripts and runs no tests, so one run costs a few minutes instead of the full
+# CI's half hour.
+#
+# Use it only in offline development mode: the main development Mac is offline
+# and the host you are working on is too small to run tsc. While the Mac is
+# online, do not start this or any other workflow; PR checks run locally during
+# independent verification and regressions are left to the nightly CI.
+#
+# Manual start only: workflow_dispatch on a ref that contains this file,
+# optionally naming the commit to check. Nothing triggers it automatically.
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Commit to check; empty checks the dispatched ref'
+        required: false
+        default: ''
+      host:
+        description: 'Host (tsconfig.json)'
+        type: boolean
+        default: true
+      container:
+        description: 'Container agent-runner'
+        type: boolean
+        default: true
+      web:
+        description: 'Web panel'
+        type: boolean
+        default: true
+      tools:
+        description: 'setup/ and scripts/ (tsconfig.tools.json)'
+        type: boolean
+        default: false
+
+# A newer run for the same branch and commit replaces an older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+      RUN_HOST: ${{ inputs.host }}
+      RUN_CONTAINER: ${{ inputs.container }}
+      RUN_WEB: ${{ inputs.web }}
+      RUN_TOOLS: ${{ inputs.tools }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.sha || github.sha }}
+          fetch-depth: 1
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Enable corepack pnpm beside Node
+        run: corepack enable
+      - uses: oven-sh/setup-bun@v2
+        if: env.RUN_CONTAINER == 'true'
+        with:
+          bun-version: 1.4.5
+      # Type checking reads only sources and declarations; skipping install
+      # scripts avoids native builds and binary downloads.
+      - id: deps
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - id: runner-deps
+        name: Install agent-runner deps (Bun)
+        if: env.RUN_CONTAINER == 'true'
+        working-directory: container/agent-runner
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      # Each check runs even when an earlier check failed, so one run reports
+      # every failure; none runs when its dependencies did not install.
+      - name: Typecheck host
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && env.RUN_HOST == 'true' }}
+        run: pnpm exec tsc --noEmit
+      - name: Typecheck container
+        if: ${{ !cancelled() && steps.runner-deps.outcome == 'success' && env.RUN_CONTAINER == 'true' }}
+        run: pnpm exec tsc -p container/agent-runner/tsconfig.json --noEmit
+      - name: Typecheck Web
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && env.RUN_WEB == 'true' }}
+        run: pnpm exec tsc -p web/tsconfig.json --noEmit
+      - name: Typecheck setup and scripts
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && env.RUN_TOOLS == 'true' }}
+        run: pnpm exec tsc -p tsconfig.tools.json

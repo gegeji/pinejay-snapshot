@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Editorial specimen widget preview</title>
+    <style id="panel-theme"></style>
+    <link rel="stylesheet" href="/src/extensions/widget-renderer/assets/theme.css" />
+    <link rel="stylesheet" href="/src/extensions/widget-renderer/assets/form.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--background);
+      }
+
+      body {
+        padding: 24px;
+        box-sizing: border-box;
+      }
+
+      .preview-toolbar {
+        width: min(900px, 100%);
+        margin: 0 auto 12px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="preview-toolbar" aria-label="Theme preview">
+      <button type="button" data-theme-option="light">浅色</button>
+      <button type="button" data-theme-option="dark">深色</button>
+    </nav>
+    <main id="preview"></main>
+    <script>
+      const root = document.documentElement;
+      const requestedTheme = new URLSearchParams(location.search).get('theme');
+      if (['light', 'dark'].includes(requestedTheme)) root.setAttribute('data-theme', requestedTheme);
+      document.querySelectorAll('[data-theme-option]').forEach((button) => {
+        button.addEventListener('click', () => root.setAttribute('data-theme', button.dataset.themeOption));
+      });
+      // The shell inlines the panel's light and dark tokens as --panel-*;
+      // the preview derives them from the same panel stylesheet.
+      fetch('/web/src/index.css')
+        .then((response) => response.text())
+        .then((css) => {
+          const block = (opener, selector) => {
+            const start = css.indexOf(opener) + opener.length;
+            const body = css.slice(start, css.indexOf('\n}', start)).replace(/\/\*[\s\S]*?\*\//g, '');
+            return `${selector} {${body.replace(/--([\w-]+)/g, '--panel-$1')}}`;
+          };
+          document.getElementById('panel-theme').textContent =
+            block("\n:root,\n[data-theme='light'] {", ':root') +
+            block("\n[data-theme='dark'] {", ":root[data-theme='dark']");
+        });
+      fetch('/container/skills/widget-author/examples/editorial-specimen-policy-map.html')
+        .then((response) => response.text())
+        .then((html) => {
+          document.getElementById('preview').innerHTML = html;
+        });
+    </script>
+  </body>
+</html>

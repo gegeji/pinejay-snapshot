@@ -1,0 +1,30 @@
+[Unit]
+Description=Private operator Claude Desktop
+After=network-online.target
+
+[Service]
+Type=simple
+User=@LOGIN_USER@
+WorkingDirectory=@LOGIN_HOME@
+Environment=HOME=@LOGIN_HOME@
+Environment=LANG=C.UTF-8
+Environment=PATH=@LOGIN_HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=XDG_RUNTIME_DIR=/run/pinejay-claude-desktop
+UnsetEnvironment=HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy DBUS_SESSION_BUS_ADDRESS
+RuntimeDirectory=pinejay-claude-desktop
+RuntimeDirectoryMode=0700
+UMask=0077
+BindReadOnlyPaths=@CODE_ROOT@/dist:/opt/pinejay-desktop-code/dist @CODE_ROOT@/node_modules:/opt/pinejay-desktop-code/node_modules
+ExecStart=@NODE@ /opt/pinejay-desktop-code/dist/server-login/worker.js /run/pinejay-claude-desktop claude-desktop @HOST_USER@
+MemoryMax=3G
+CPUQuota=200%
+TasksMax=512
+RuntimeMaxSec=infinity
+TimeoutStopSec=15
+KillMode=mixed
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=@LOGIN_HOME@ /run/pinejay-claude-desktop
+StandardOutput=null
+StandardError=null

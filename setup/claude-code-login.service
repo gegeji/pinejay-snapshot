@@ -1,0 +1,31 @@
+[Unit]
+Description=On-demand Claude Code browser sign-in
+After=network-online.target
+BindsTo=pinejay-browser.service
+After=pinejay-browser.service
+JoinsNamespaceOf=pinejay-browser.service
+
+[Service]
+Type=simple
+User=@LOGIN_USER@
+WorkingDirectory=@LOGIN_HOME@
+Environment=HOME=@LOGIN_HOME@
+Environment=LANG=C.UTF-8
+Environment=PATH=@LOGIN_HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+RuntimeDirectory=@RUNTIME_NAME@
+RuntimeDirectoryMode=0700
+UMask=0077
+BindReadOnlyPaths=@CODE_ROOT@/dist:/opt/pinejay-login-code/dist @CODE_ROOT@/node_modules:/opt/pinejay-login-code/node_modules
+ExecStart=@NODE@ /opt/pinejay-login-code/dist/server-login/worker.js /run/@RUNTIME_NAME@ @LOGIN_PURPOSE@ @HOST_USER@
+MemoryMax=2G
+CPUQuota=100%
+TasksMax=256
+RuntimeMaxSec=1800
+TimeoutStopSec=8
+KillMode=control-group
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=@LOGIN_HOME@ /run/@RUNTIME_NAME@ /run/pinejay-browser
+StandardOutput=null
+StandardError=null

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "unmappedFiles": [],
+  "violations": [
+    {
+      "from": "src/extensions/agent-to-agent/agent-route.ts",
+      "to": "src/core/session/session-manager.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/agent-to-agent/create-agent.ts",
+      "to": "src/shared/groups-host/group-provision.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/email/delivery.ts",
+      "to": "src/core/delivery/delivery.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/hermes/bundle.ts",
+      "to": "src/extensions/feedback/curation-rules-io.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/hermes/curation-actions.ts",
+      "to": "src/extensions/feedback/curation-rules-io.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/hermes/curation-actions.ts",
+      "to": "src/extensions/feeds/db.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/nmem-governance/decision.ts",
+      "to": "src/core/delivery/delivery.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/ops-alerts/index.ts",
+      "to": "src/core/session/session-manager.ts",
+      "kind": "value"
+    },
+    {
+      "from": "src/extensions/qa-template/mount-policy.ts",
+      "to": "src/core/container/container-config.ts",
+      "kind": "type"
+    },
+    {
+      "from": "src/shared/providers/provider-container-registry.ts",
+      "to": "src/core/container/container-config.ts",
+      "kind": "type"
+    }
+  ],
+  "unclassifiedEdges": [],
+  "dynamicLoadSites": [
+    {
+      "from": "setup/channels/whatsapp.ts",
+      "kind": "dynamic-import",
+      "expression": "qrcodeModule",
+      "occurrence": 1
+    }
+  ],
+  "skillMirrorDrift": [],
+  "featureMarkerCounts": [
+    {
+      "file": "src/core/runtime-board/server.ts",
+      "count": 4
+    }
+  ],
+  "directConfigReads": [],
+  "forbiddenFeatureImports": []
+}

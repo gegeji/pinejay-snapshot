@@ -1,0 +1,4 @@
+{
+  "note": "Files that still build a runtime root from the checkout instead of the storage resolver. Shrink-only. Host lifecycle files are excluded by a separate assertion and may never appear here. The two entries below are named exceptions, not leftovers. src/shared/storage/install-paths.ts is the redirection primitive itself: installDataDir(root) returns the declared state root when `root` IS the checkout the machine-local storage-roots.json names, and that root's own `data` otherwise, which is what keeps a fixture, a restore target or a second install from being answered about the running one (docs/design/2026-08-19-install-root-state-paths.md). src/shared/workflow/backup.ts keeps its own path.join(root, 'data') in resolveBackupRoots for the same redirection; removing it would reintroduce the defect recorded in docs/learning/2026-08-15-test-restore-over-live-install.md.",
+  "files": ["src/shared/storage/install-paths.ts", "src/shared/workflow/backup.ts"]
+}

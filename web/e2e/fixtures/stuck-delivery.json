@@ -1,0 +1,138 @@
+{
+  "name": "stuck-delivery",
+  "description": "6 feed_intel permanent cancellations matching the real channel-not-engaged incident pattern.",
+  "events": [
+    {
+      "kind": "delivery.permanent-cancelled",
+      "severity": "error",
+      "occurredAt": "2026-05-17T10:00:00Z",
+      "sessionId": "sess_feed_1",
+      "agentGroupId": "feed_intel",
+      "summary": "feed_intel msg_001 permanently cancelled",
+      "detail": {
+        "messageId": "msg_001",
+        "reason": "channel-not-engaged",
+        "errorClass": "EngagementError",
+        "throwSite": "delivery.ts:142",
+        "attempts": [
+          { "attempt": 1, "at": "2026-05-17T09:55:00Z", "delayMs": 0,      "error": "EngagementError" },
+          { "attempt": 2, "at": "2026-05-17T09:55:05Z", "delayMs": 5000,   "error": "EngagementError" },
+          { "attempt": 3, "at": "2026-05-17T09:55:35Z", "delayMs": 30000,  "error": "EngagementError" },
+          { "attempt": 4, "at": "2026-05-17T09:57:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 5, "at": "2026-05-17T09:59:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 6, "at": "2026-05-17T10:00:00Z", "delayMs": 25000,  "error": "EngagementError" }
+        ]
+      }
+    },
+    {
+      "kind": "delivery.permanent-cancelled",
+      "severity": "error",
+      "occurredAt": "2026-05-17T10:01:00Z",
+      "sessionId": "sess_feed_2",
+      "agentGroupId": "feed_intel",
+      "summary": "feed_intel msg_002 permanently cancelled",
+      "detail": {
+        "messageId": "msg_002",
+        "reason": "channel-not-engaged",
+        "errorClass": "EngagementError",
+        "throwSite": "delivery.ts:142",
+        "attempts": [
+          { "attempt": 1, "at": "2026-05-17T09:56:00Z", "delayMs": 0,      "error": "EngagementError" },
+          { "attempt": 2, "at": "2026-05-17T09:56:05Z", "delayMs": 5000,   "error": "EngagementError" },
+          { "attempt": 3, "at": "2026-05-17T09:56:35Z", "delayMs": 30000,  "error": "EngagementError" },
+          { "attempt": 4, "at": "2026-05-17T09:58:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 5, "at": "2026-05-17T10:00:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 6, "at": "2026-05-17T10:01:00Z", "delayMs": 25000,  "error": "EngagementError" }
+        ]
+      }
+    },
+    {
+      "kind": "delivery.permanent-cancelled",
+      "severity": "error",
+      "occurredAt": "2026-05-17T10:02:00Z",
+      "sessionId": "sess_feed_3",
+      "agentGroupId": "feed_intel",
+      "summary": "feed_intel msg_003 permanently cancelled",
+      "detail": {
+        "messageId": "msg_003",
+        "reason": "channel-not-engaged",
+        "errorClass": "EngagementError",
+        "throwSite": "delivery.ts:142",
+        "attempts": [
+          { "attempt": 1, "at": "2026-05-17T09:57:00Z", "delayMs": 0,      "error": "EngagementError" },
+          { "attempt": 2, "at": "2026-05-17T09:57:05Z", "delayMs": 5000,   "error": "EngagementError" },
+          { "attempt": 3, "at": "2026-05-17T09:57:35Z", "delayMs": 30000,  "error": "EngagementError" },
+          { "attempt": 4, "at": "2026-05-17T09:59:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 5, "at": "2026-05-17T10:01:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 6, "at": "2026-05-17T10:02:00Z", "delayMs": 25000,  "error": "EngagementError" }
+        ]
+      }
+    },
+    {
+      "kind": "delivery.permanent-cancelled",
+      "severity": "error",
+      "occurredAt": "2026-05-17T10:03:00Z",
+      "sessionId": "sess_feed_4",
+      "agentGroupId": "feed_intel",
+      "summary": "feed_intel msg_004 permanently cancelled",
+      "detail": {
+        "messageId": "msg_004",
+        "reason": "channel-not-engaged",
+        "errorClass": "EngagementError",
+        "throwSite": "delivery.ts:142",
+        "attempts": [
+          { "attempt": 1, "at": "2026-05-17T09:58:00Z", "delayMs": 0,      "error": "EngagementError" },
+          { "attempt": 2, "at": "2026-05-17T09:58:05Z", "delayMs": 5000,   "error": "EngagementError" },
+          { "attempt": 3, "at": "2026-05-17T09:58:35Z", "delayMs": 30000,  "error": "EngagementError" },
+          { "attempt": 4, "at": "2026-05-17T10:00:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 5, "at": "2026-05-17T10:02:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 6, "at": "2026-05-17T10:03:00Z", "delayMs": 25000,  "error": "EngagementError" }
+        ]
+      }
+    },
+    {
+      "kind": "delivery.permanent-cancelled",
+      "severity": "error",
+      "occurredAt": "2026-05-17T10:04:00Z",
+      "sessionId": "sess_feed_5",
+      "agentGroupId": "feed_intel",
+      "summary": "feed_intel msg_005 permanently cancelled",
+      "detail": {
+        "messageId": "msg_005",
+        "reason": "channel-not-engaged",
+        "errorClass": "EngagementError",
+        "throwSite": "delivery.ts:142",
+        "attempts": [
+          { "attempt": 1, "at": "2026-05-17T09:59:00Z", "delayMs": 0,      "error": "EngagementError" },
+          { "attempt": 2, "at": "2026-05-17T09:59:05Z", "delayMs": 5000,   "error": "EngagementError" },
+          { "attempt": 3, "at": "2026-05-17T09:59:35Z", "delayMs": 30000,  "error": "EngagementError" },
+          { "attempt": 4, "at": "2026-05-17T10:01:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 5, "at": "2026-05-17T10:03:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 6, "at": "2026-05-17T10:04:00Z", "delayMs": 25000,  "error": "EngagementError" }
+        ]
+      }
+    },
+    {
+      "kind": "delivery.permanent-cancelled",
+      "severity": "error",
+      "occurredAt": "2026-05-17T10:05:00Z",
+      "sessionId": "sess_feed_6",
+      "agentGroupId": "feed_intel",
+      "summary": "feed_intel msg_006 permanently cancelled",
+      "detail": {
+        "messageId": "msg_006",
+        "reason": "channel-not-engaged",
+        "errorClass": "EngagementError",
+        "throwSite": "delivery.ts:142",
+        "attempts": [
+          { "attempt": 1, "at": "2026-05-17T10:00:00Z", "delayMs": 0,      "error": "EngagementError" },
+          { "attempt": 2, "at": "2026-05-17T10:00:05Z", "delayMs": 5000,   "error": "EngagementError" },
+          { "attempt": 3, "at": "2026-05-17T10:00:35Z", "delayMs": 30000,  "error": "EngagementError" },
+          { "attempt": 4, "at": "2026-05-17T10:02:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 5, "at": "2026-05-17T10:04:35Z", "delayMs": 120000, "error": "EngagementError" },
+          { "attempt": 6, "at": "2026-05-17T10:05:00Z", "delayMs": 25000,  "error": "EngagementError" }
+        ]
+      }
+    }
+  ]
+}

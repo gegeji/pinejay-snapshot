@@ -1,0 +1,333 @@
+.c-blue-100 {
+  background: #dbeafe;
+}
+.c-blue-200 {
+  background: #bfdbfe;
+}
+.c-blue-300 {
+  background: #93c5fd;
+}
+.c-blue-400 {
+  background: #60a5fa;
+}
+.c-blue-500 {
+  background: #3b82f6;
+}
+.c-blue-600 {
+  background: #2563eb;
+}
+.c-blue-700 {
+  background: #1d4ed8;
+}
+
+.c-teal-100 {
+  background: #ccfbf1;
+}
+.c-teal-200 {
+  background: #99f6e4;
+}
+.c-teal-300 {
+  background: #5eead4;
+}
+.c-teal-400 {
+  background: #2dd4bf;
+}
+.c-teal-500 {
+  background: #14b8a6;
+}
+.c-teal-600 {
+  background: #0d9488;
+}
+.c-teal-700 {
+  background: #0f766e;
+}
+
+.c-emerald-100 {
+  background: #d1fae5;
+}
+.c-emerald-200 {
+  background: #a7f3d0;
+}
+.c-emerald-300 {
+  background: #6ee7b7;
+}
+.c-emerald-400 {
+  background: #34d399;
+}
+.c-emerald-500 {
+  background: #10b981;
+}
+.c-emerald-600 {
+  background: #059669;
+}
+.c-emerald-700 {
+  background: #047857;
+}
+
+.c-amber-100 {
+  background: #fef3c7;
+}
+.c-amber-200 {
+  background: #fde68a;
+}
+.c-amber-300 {
+  background: #fcd34d;
+}
+.c-amber-400 {
+  background: #fbbf24;
+}
+.c-amber-500 {
+  background: #f59e0b;
+}
+.c-amber-600 {
+  background: #d97706;
+}
+.c-amber-700 {
+  background: #b45309;
+}
+
+.c-orange-100 {
+  background: #ffedd5;
+}
+.c-orange-200 {
+  background: #fed7aa;
+}
+.c-orange-300 {
+  background: #fdba74;
+}
+.c-orange-400 {
+  background: #fb923c;
+}
+.c-orange-500 {
+  background: #f97316;
+}
+.c-orange-600 {
+  background: #ea580c;
+}
+.c-orange-700 {
+  background: #c2410c;
+}
+
+.c-red-100 {
+  background: #fee2e2;
+}
+.c-red-200 {
+  background: #fecaca;
+}
+.c-red-300 {
+  background: #fca5a5;
+}
+.c-red-400 {
+  background: #f87171;
+}
+.c-red-500 {
+  background: #ef4444;
+}
+.c-red-600 {
+  background: #dc2626;
+}
+.c-red-700 {
+  background: #b91c1c;
+}
+
+.c-pink-100 {
+  background: #fce7f3;
+}
+.c-pink-200 {
+  background: #fbcfe8;
+}
+.c-pink-300 {
+  background: #f9a8d4;
+}
+.c-pink-400 {
+  background: #f472b6;
+}
+.c-pink-500 {
+  background: #ec4899;
+}
+.c-pink-600 {
+  background: #db2777;
+}
+.c-pink-700 {
+  background: #be185d;
+}
+
+.c-violet-100 {
+  background: #ede9fe;
+}
+.c-violet-200 {
+  background: #ddd6fe;
+}
+.c-violet-300 {
+  background: #c4b5fd;
+}
+.c-violet-400 {
+  background: #a78bfa;
+}
+.c-violet-500 {
+  background: #8b5cf6;
+}
+.c-violet-600 {
+  background: #7c3aed;
+}
+.c-violet-700 {
+  background: #6d28d9;
+}
+
+.c-slate-100 {
+  background: #f1f5f9;
+}
+.c-slate-200 {
+  background: #e2e8f0;
+}
+.c-slate-300 {
+  background: #cbd5e1;
+}
+.c-slate-400 {
+  background: #94a3b8;
+}
+.c-slate-500 {
+  background: #64748b;
+}
+.c-slate-600 {
+  background: #475569;
+}
+.c-slate-700 {
+  background: #334155;
+}
+
+/* SVG ignores `background`, so the unsuffixed `c-{ramp}` classes set `fill`
+   and `stroke` on the shape and `fill` on descendant <text>.
+   `color-mix(in srgb, …)` needs Chromium 111 or later. */
+
+svg .c-blue,
+svg .c-blue rect,
+svg .c-blue circle,
+svg .c-blue ellipse,
+svg .c-blue polygon {
+  fill: color-mix(in srgb, var(--ctp-blue-emphasis) 22%, var(--background));
+  stroke: var(--ctp-blue-emphasis);
+}
+svg .c-blue text {
+  fill: color-mix(in srgb, var(--ctp-blue-emphasis) 55%, var(--foreground));
+}
+
+svg .c-teal,
+svg .c-teal rect,
+svg .c-teal circle,
+svg .c-teal ellipse,
+svg .c-teal polygon {
+  fill: color-mix(in srgb, var(--ctp-teal-emphasis) 22%, var(--background));
+  stroke: var(--ctp-teal-emphasis);
+}
+svg .c-teal text {
+  fill: color-mix(in srgb, var(--ctp-teal-emphasis) 55%, var(--foreground));
+}
+
+svg .c-emerald,
+svg .c-emerald rect,
+svg .c-emerald circle,
+svg .c-emerald ellipse,
+svg .c-emerald polygon,
+svg .c-green,
+svg .c-green rect,
+svg .c-green circle,
+svg .c-green ellipse,
+svg .c-green polygon {
+  fill: color-mix(in srgb, var(--ctp-green-emphasis) 22%, var(--background));
+  stroke: var(--ctp-green-emphasis);
+}
+svg .c-emerald text,
+svg .c-green text {
+  fill: color-mix(in srgb, var(--ctp-green-emphasis) 55%, var(--foreground));
+}
+
+svg .c-amber,
+svg .c-amber rect,
+svg .c-amber circle,
+svg .c-amber ellipse,
+svg .c-amber polygon {
+  fill: color-mix(in srgb, var(--ctp-yellow-emphasis) 22%, var(--background));
+  stroke: var(--ctp-yellow-emphasis);
+}
+svg .c-amber text {
+  fill: color-mix(in srgb, var(--ctp-yellow-emphasis) 55%, var(--foreground));
+}
+
+svg .c-orange,
+svg .c-orange rect,
+svg .c-orange circle,
+svg .c-orange ellipse,
+svg .c-orange polygon,
+svg .c-coral,
+svg .c-coral rect,
+svg .c-coral circle,
+svg .c-coral ellipse,
+svg .c-coral polygon {
+  fill: color-mix(in srgb, var(--ctp-peach-emphasis) 22%, var(--background));
+  stroke: var(--ctp-peach-emphasis);
+}
+svg .c-orange text,
+svg .c-coral text {
+  fill: color-mix(in srgb, var(--ctp-peach-emphasis) 55%, var(--foreground));
+}
+
+svg .c-red,
+svg .c-red rect,
+svg .c-red circle,
+svg .c-red ellipse,
+svg .c-red polygon {
+  fill: color-mix(in srgb, var(--ctp-red-emphasis) 22%, var(--background));
+  stroke: var(--ctp-red-emphasis);
+}
+svg .c-red text {
+  fill: color-mix(in srgb, var(--ctp-red-emphasis) 55%, var(--foreground));
+}
+
+svg .c-pink,
+svg .c-pink rect,
+svg .c-pink circle,
+svg .c-pink ellipse,
+svg .c-pink polygon {
+  fill: color-mix(in srgb, var(--ctp-pink-emphasis) 22%, var(--background));
+  stroke: var(--ctp-pink-emphasis);
+}
+svg .c-pink text {
+  fill: color-mix(in srgb, var(--ctp-pink-emphasis) 55%, var(--foreground));
+}
+
+svg .c-violet,
+svg .c-violet rect,
+svg .c-violet circle,
+svg .c-violet ellipse,
+svg .c-violet polygon,
+svg .c-purple,
+svg .c-purple rect,
+svg .c-purple circle,
+svg .c-purple ellipse,
+svg .c-purple polygon {
+  fill: color-mix(in srgb, var(--ctp-mauve-emphasis) 22%, var(--background));
+  stroke: var(--ctp-mauve-emphasis);
+}
+svg .c-violet text,
+svg .c-purple text {
+  fill: color-mix(in srgb, var(--ctp-mauve-emphasis) 55%, var(--foreground));
+}
+
+svg .c-slate,
+svg .c-slate rect,
+svg .c-slate circle,
+svg .c-slate ellipse,
+svg .c-slate polygon,
+svg .c-gray,
+svg .c-gray rect,
+svg .c-gray circle,
+svg .c-gray ellipse,
+svg .c-gray polygon {
+  fill: color-mix(in srgb, var(--ctp-gray-emphasis) 22%, var(--background));
+  stroke: var(--ctp-gray-emphasis);
+}
+svg .c-slate text,
+svg .c-gray text {
+  fill: color-mix(in srgb, var(--ctp-gray-emphasis) 55%, var(--foreground));
+}

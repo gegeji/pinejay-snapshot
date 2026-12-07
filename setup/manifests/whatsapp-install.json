@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "remoteFiles": ["src/core/channels/whatsapp.ts"],
+  "retiredRemoteFiles": ["setup/groups.ts"],
+  "localLifecycleFiles": ["setup/whatsapp-auth.ts", "setup/whatsapp-auth-contract.ts"]
+}

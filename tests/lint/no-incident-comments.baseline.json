@@ -1,0 +1,23 @@
+{
+  "files": {
+    "container/agent-runner/src/core/destinations.test.ts": 1,
+    "container/agent-runner/src/shared/providers/provider-conformance.test.ts": 1,
+    "src/extensions/agent-to-agent/create-agent.test.ts": 1,
+    "src/extensions/chronicle/db/helpers.test.ts": 1,
+    "src/extensions/chronicle/db/name-match.test.ts": 2,
+    "src/extensions/chronicle/db/traces.test.ts": 1,
+    "src/extensions/chronicle/db/updates-deletes.test.ts": 1,
+    "src/extensions/email/digest-preprocess.test.ts": 2,
+    "src/extensions/feeds/backoff.test.ts": 5,
+    "src/extensions/feeds/feed-xml.test.ts": 5,
+    "src/extensions/feeds/http-server.test.ts": 1,
+    "src/extensions/feeds/orchestrator.test.ts": 4,
+    "src/extensions/feeds/queries.test.ts": 2,
+    "src/extensions/ops-alerts/evaluate.test.ts": 1,
+    "src/extensions/self-mod/request.test.ts": 1,
+    "src/extensions/weather-alerts/map-coverage-shenzhen.test.ts": 1,
+    "src/extensions/widget-renderer/routes.test.ts": 2,
+    "src/extensions/x-browser/session.test.ts": 2,
+    "src/shared/runtime-board/group-config-write.test.ts": 3
+  }
+}

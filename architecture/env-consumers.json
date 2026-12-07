@@ -1,0 +1,34 @@
+{
+  "note": "Stage 5e ratchet. Production files that read the checkout .env file. May shrink, never grow; the stage is finished when this list is empty. See tests/lint/env-consumer-ratchet.test.ts.",
+  "consumers": [
+    "scripts/channel-state-maintenance.ts",
+    "scripts/env-inventory.ts",
+    "scripts/install-channel.ts",
+    "scripts/optional-feature-maintenance.ts",
+    "scripts/uninstall-channel.ts",
+    "setup/auth.ts",
+    "setup/auto.ts",
+    "setup/container.ts",
+    "setup/environment.ts",
+    "setup/migrate.ts",
+    "setup/migrate/extract-v1.ts",
+    "setup/set-env.ts",
+    "setup/timezone.ts",
+    "setup/verify.ts",
+    "src/core/channels/telegram.ts",
+    "src/shared/channels/wechat.ts",
+    "src/shared/config.ts",
+    "src/core/container/container-runner.ts",
+    "src/shared/env.ts",
+    "src/shared/extension-host/host-settings.ts",
+    "src/index.ts",
+    "src/shared/mount-security/index.ts",
+    "src/shared/providers/codex.ts",
+    "src/shared/workflow/backup.ts",
+    "src/shared/workflow/deployment-plan.ts"
+  ],
+  "migrationReaders": {
+    "note": "Files that read the checkout .env on purpose while Stage 5e retires it: the backfill that seeds the first revision, and the scoped reader it uses. Stage 5e's own text permits \"explicit one-shot migration inputs that create an attributed revision\". They are excluded from the shrink-only count and kept in their own named list, because a migration reader that quietly joined `consumers` would raise the ceiling the ratchet is lowering. Both are deleted when the cutover completes.",
+    "files": ["scripts/backfill-installation-settings.ts", "src/shared/config-store/legacy-env-file.ts"]
+  }
+}

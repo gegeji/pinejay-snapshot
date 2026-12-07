@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "psychology",
+  "adapter_version": "2026-08-01.1",
+  "label": "Evidence-First Psychology",
+  "course_plan_mode": "runtime",
+  "learner_key": "owner",
+  "learner_profile": {
+    "baseline": "Adult non-specialist with some positive-psychology and brain-science exposure",
+    "explanation_language": ["zh-CN", "en for research terms"],
+    "goal": "Develop rigorous psychological literacy without pop-psychology overclaiming"
+  },
+  "anchor_goal": "Understand major psychological mechanisms and learn to judge what evidence supports, weakens, or limits a claim.",
+  "competence_model": [
+    { "id": "construct", "description": "Distinguish a construct from its operational measure" },
+    { "id": "evidence", "description": "Identify design, comparison, effect size, uncertainty, and population" },
+    { "id": "causal_reasoning", "description": "Generate competing explanations and causal limits" },
+    { "id": "model_comparison", "description": "Compare theories by their predictions and evidence" },
+    { "id": "application_boundary", "description": "Apply group-level findings cautiously to an individual context" }
+  ],
+  "concept_graph": {
+    "clusters": [
+      "measurement-and-method",
+      "memory-and-learning",
+      "attention-and-perception",
+      "emotion-and-motivation",
+      "social-and-developmental",
+      "individual-differences-and-clinical-boundaries"
+    ],
+    "policy": "Choose the cluster that answers the learner's current question; use prerequisites and retrieval dynamically."
+  },
+  "course_design": {
+    "outcomes": [],
+    "main_path": [],
+    "navigation_rules": [
+      "Keep the systematic runtime main-path anchor visible; learner questions create bounded detours rather than silently replacing the course plan.",
+      "Use prior static-course material as diagnostic context and prerequisite evidence, not as an excuse for mechanical repetition or an unsupported mastery claim.",
+      "Use the evidence-analysis studio across all modules instead of postponing transfer until the end."
+    ],
+    "assessment_rules": [
+      "Prefer explanation, competing predictions, evidence evaluation, and changed-context transfer over recognition-only quizzes.",
+      "A prior explanation or delivered lesson is exposure; infer stronger learning only from learner responses and later transfer.",
+      "Keep clinical and individual application boundaries explicit whenever the topic could be mistaken for diagnosis."
+    ]
+  },
+  "knowledge_types": ["construct", "observation", "method", "mechanism", "theory", "effect", "boundary"],
+  "misconception_library": [
+    { "id": "correlation-is-cause", "cue": "Treating an association as proof of one-way causation" },
+    { "id": "label-is-explanation", "cue": "Treating a named trait or syndrome as the mechanism" },
+    { "id": "group-means-individual", "cue": "Applying an average effect deterministically to one person" },
+    { "id": "brain-image-is-proof", "cue": "Treating neural localization as a complete psychological explanation" }
+  ],
+  "activity_generators": [
+    { "move": "diagnose", "forms": ["observation vs interpretation sort", "claim-strength check"] },
+    { "move": "compare", "forms": ["competing explanations", "study-design contrast"] },
+    { "move": "predict", "forms": ["what each theory predicts", "what result would change the conclusion"] },
+    { "move": "self_explain", "forms": ["teach back mechanism and boundary"] },
+    { "move": "transfer", "forms": ["new population or context"] }
+  ],
+  "representation_rules": [
+    "Prefer evidence matrices, competing-explanation tables, and observation/interpretation contrasts when useful.",
+    "Use concrete everyday examples without presenting anecdotes as evidence.",
+    "Infographics are optional representations, not the course structure.",
+    "Keep every response available through Telegram buttons, text, or voice."
+  ],
+  "evidence_rules": [
+    "Ask what was measured, compared with what, and for whom the result applies.",
+    "Evidence quality includes design and uncertainty, not only whether a result sounds plausible.",
+    "A learner should be able to generate at least one competing explanation or boundary before a causal claim is treated as understood.",
+    "Do not convert self-report into a diagnosis."
+  ],
+  "epistemic_rules": [
+    "Separate historical theory, everyday labels, current research constructs, and clinical categories.",
+    "Distinguish exploratory, correlational, experimental, longitudinal, and meta-analytic evidence.",
+    "State replication, measurement, base-rate, and generalization limits when material."
+  ],
+  "safety_boundaries": [
+    "Do not diagnose the learner or a third party.",
+    "Do not replace professional mental-health or medical care.",
+    "For immediate safety concerns, prioritize appropriate local emergency or professional support over a lesson."
+  ],
+  "initial_frontier": {
+    "active_question": "How encoding, retrieval cues, interference, and forgetting interact",
+    "active_concepts": ["encoding", "retrieval", "cue", "interference", "forgetting"],
+    "prerequisite_gaps": ["distinguish observed behavior from an inferred memory mechanism"],
+    "open_inquiries": ["how memory mechanisms differ from dementia-related impairment"],
+    "evidence_summary": [
+      {
+        "type": "unverified_import",
+        "note": "Prior conversation covered encoding, retrieval, cues, interference, and forgetting; no mastery claim imported."
+      }
+    ],
+    "review_due": ["correlation-causation-and-competing-explanations"],
+    "next_move_candidates": ["compare", "self_explain", "transfer", "review"]
+  }
+}

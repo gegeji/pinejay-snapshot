@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinejay Runtime Board</title>
+    <!-- sub-7 §B pre-hydration FOUC guard. React mounts ~80-200ms after
+         page load; without this synchronous script the first paint runs
+         against :root (light) and flips to dark on hydrate, giving a
+         visible white flash. Must remain in <head>, must be synchronous,
+         and the storage key string MUST match ThemeProvider's storageKey
+         literal in main.tsx — they share no compile-time enforcement so
+         the literals are the contract. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('nanoclaw-theme');
+          var resolved =
+            t === 'system' || !t ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.style.colorScheme = resolved;
+          var locale = localStorage.getItem('nanoclaw-locale');
+          if (locale && locale !== 'zh-CN') document.documentElement.setAttribute('data-shell-icons-only', '');
+        } catch (_) {
+          /* localStorage disabled (private mode, etc.): leave attribute
+             unset and let next-themes pick up on hydrate. */
+        }
+      })();
+    </script>
+
+    <!-- Page shell: painted from this file alone, before the script bundle
+         arrives, and replaced when React renders into #root. Geometry and
+         colours mirror web/src/components/ShellSkeleton.tsx and the theme
+         tokens in index.css; keep the three in step. The 768px breakpoint is
+         Tailwind's md, which the real layout uses to switch between the
+         bottom tab bar and the side rail. -->
+    <style>
+      body {
+        margin: 0;
+      }
+      /* The page itself, not only the shell, is painted before the stylesheet
+         arrives, so an overscroll or a short viewport never shows white. */
+      html {
+        background: #fafafa;
+      }
+      html[data-theme='dark'] {
+        background: #181825;
+      }
+      .ps {
+        --b: #f0f0f2;
+        --t: #ececef;
+        --k: #f4f4f5;
+        --canvas: #fafafa;
+        --surface: #ffffff;
+        --line: #e4e4e7;
+        --ink: #5f5f69;
+        display: flex;
+        height: 100vh;
+        height: 100dvh;
+        background: var(--canvas);
+        color: var(--ink);
+        font:
+          11px/14px system-ui,
+          sans-serif;
+      }
+      [data-theme='dark'] .ps {
+        --b: #282839;
+        --t: #282839;
+        --k: #282839;
+        --canvas: #181825;
+        --surface: #1e1e2e;
+        --line: #313244;
+        --ink: #a6adc8;
+      }
+      .ps svg {
+        flex: none;
+      }
+      .ps i {
+        display: block;
+        flex: none;
+      }
+      .ps-bar {
+        background: var(--b);
+        border-radius: 6px;
+      }
+      .ps-title {
+        background: var(--t);
+        border-radius: 6px;
+      }
+      .ps-block {
+        background: var(--k);
+        border-radius: 16px;
+      }
+      .ps-desk .ps-block:nth-child(3) {
+        border-radius: 10px;
+      }
+      .ps-rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        flex: none;
+        box-sizing: border-box;
+        width: 64px;
+        padding-top: 18px;
+        background: var(--surface);
+        border-right: 1px solid var(--line);
+      }
+      .ps-col {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+      }
+      .ps-content {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .ps-phone {
+        display: none;
+        flex-direction: column;
+      }
+      .ps-head {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 28px 16px 16px;
+      }
+      .ps-body {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 8px 16px;
+      }
+      .ps-desk {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 26px 32px;
+      }
+      .ps-bar,
+      .ps-body .ps-bar,
+      .ps-desk .ps-bar {
+        max-width: 100%;
+      }
+      .ps-tabs {
+        display: none;
+        flex: none;
+        box-sizing: border-box;
+        height: 70px;
+        padding-top: 10px;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+      }
+      .ps-tab {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        min-width: 0;
+      }
+      .ps-label {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* The labels are Chinese; another saved language shows icons only
+         rather than a wrong-language flash. */
+      [data-shell-icons-only] .ps-label {
+        display: none;
+      }
+      @media (max-width: 767.98px) {
+        .ps-rail,
+        .ps-desk {
+          display: none;
+        }
+        .ps-phone {
+          display: flex;
+        }
+        .ps-tabs {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="ps" aria-hidden="true">
+        <div class="ps-rail">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            /></svg
+          ><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="4" y="14" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+          ><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+          ><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4h10l3 3v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9 10h7M9 14h7" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+          ><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 17l5-5-5-5M15 12H3M14 4h5v16h-5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </div>
+        <div class="ps-col">
+          <div class="ps-content">
+            <div class="ps-phone">
+              <div class="ps-head">
+                <i class="ps-bar" style="width: 44px; height: 10px"></i
+                ><i class="ps-title" style="width: 96px; height: 20px"></i>
+              </div>
+              <div class="ps-body">
+                <i class="ps-block" style="height: 160px"></i>
+                <i class="ps-bar" style="width: 220px; height: 12px"></i>
+                <i class="ps-bar" style="width: 280px; height: 12px"></i>
+                <i class="ps-bar" style="width: 180px; height: 12px"></i>
+                <i class="ps-block" style="height: 88px"></i>
+              </div>
+            </div>
+            <div class="ps-desk">
+              <i class="ps-bar" style="width: 40px; height: 10px"></i>
+              <i class="ps-title" style="width: 120px; height: 22px"></i>
+              <i class="ps-block" style="height: 36px"></i>
+              <i class="ps-block" style="height: 200px"></i>
+              <i class="ps-bar" style="width: 420px; height: 12px"></i>
+              <i class="ps-bar" style="width: 560px; height: 12px"></i>
+            </div>
+          </div>
+          <div class="ps-tabs">
+            <div class="ps-tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                /></svg
+              ><span class="ps-label">总览</span>
+            </div>
+            <div class="ps-tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <rect
+                  x="4"
+                  y="14"
+                  width="16"
+                  height="6"
+                  rx="2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                /></svg
+              ><span class="ps-label">运维</span>
+            </div>
+            <div class="ps-tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 8V4H8" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <rect x="4" y="8" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M2 14h2M20 14h2M15 13v2M9 13v2" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+              ><span class="ps-label">智能体</span>
+            </div>
+            <div class="ps-tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4h10l3 3v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M9 10h7M9 14h7" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+              ><span class="ps-label">编年史</span>
+            </div>
+            <div class="ps-tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M10 17l5-5-5-5M15 12H3M14 4h5v16h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                /></svg
+              ><span class="ps-label">服务器登录</span>
+            </div>
+            <div class="ps-tab">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="5" cy="12" r="1.6" fill="currentColor" />
+                <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+                <circle cx="19" cy="12" r="1.6" fill="currentColor" /></svg
+              ><span class="ps-label">更多</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

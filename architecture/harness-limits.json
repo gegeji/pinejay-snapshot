@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "note": "Shrink-only limits on the harness core, enforced by src/shared/workflow/harness-limits.ts. maxLines is the current ceiling and may only go down; targetMaxLines is where the harness refactor ends, and maxLines is lowered to the measured length once the stage that empties the file is done. featureMarkers and directConfig say what is measured; the measured counts live in import-baseline.json (featureMarkerCounts, directConfigReads) and may only shrink. forbiddenFeatureImports lists core symbols feature-layer files may not import (waking a container, writing a session row, opening a session database); a namespace or dynamic import of a listed file counts as '*'. The importing files are frozen in import-baseline.json (forbiddenFeatureImports) and may only shrink.",
+  "lineLimits": [
+    {
+      "file": "src/index.ts",
+      "maxLines": 684,
+      "targetMaxLines": 684
+    },
+    {
+      "file": "container/agent-runner/src/core/poll-loop.ts",
+      "maxLines": 1294,
+      "targetMaxLines": 1294
+    },
+    {
+      "file": "src/core/delivery/delivery.ts",
+      "maxLines": 1258,
+      "targetMaxLines": 1258
+    },
+    {
+      "file": "src/core/container/container-runner.ts",
+      "maxLines": 1833,
+      "targetMaxLines": 1833
+    },
+    {
+      "file": "src/core/router.ts",
+      "maxLines": 1651,
+      "targetMaxLines": 1651
+    },
+    {
+      "file": "src/core/host-sweep.ts",
+      "maxLines": 1872,
+      "targetMaxLines": 1872
+    }
+  ],
+  "featureMarkers": {
+    "files": [
+      "container/agent-runner/src/core/poll-loop.ts",
+      "src/core/channels/telegram.ts",
+      "src/core/container/container-runner.ts",
+      "src/core/delivery/delivery-chat-send.ts",
+      "src/core/delivery/delivery.ts",
+      "src/core/host-sweep.ts",
+      "src/index.ts",
+      "src/core/router.ts",
+      "src/core/runtime-board/server.ts"
+    ],
+    "patterns": [
+      "channel_type === .agent.",
+      "ask_question",
+      "learning_(activity|feedback|turn)",
+      "feed_briefing_id",
+      "feed_digest_body",
+      "getFeedDb",
+      "chronicleSseHub",
+      "review_fork",
+      "maybeCommitTalk",
+      "[Ww]ordbank",
+      "NMEM_",
+      "[Nn]mem",
+      "VIDEO_TRANSCRIPTION",
+      "BROWSER_GATEWAY",
+      "IMAGE_GENERATION",
+      "[Rr]elation-audit",
+      "MODULE-HOOK",
+      "Tts",
+      "TTS",
+      "[Tt]ranscri",
+      "[Pp]refetch"
+    ]
+  },
+  "directConfig": {
+    "roots": ["src/"],
+    "sources": [
+      "src/shared/config-store/",
+      "src/shared/config.ts",
+      "src/shared/env.ts",
+      "src/shared/extension-host/host-install.ts",
+      "src/shared/extension-host/host-settings.ts",
+      "src/shared/storage/config-files.ts",
+      "src/shared/storage/roots-config.ts",
+      "src/shared/storage/roots.ts"
+    ]
+  },
+  "forbiddenFeatureImports": [
+    {
+      "file": "src/core/container/container-runner.ts",
+      "symbols": ["wakeContainer"]
+    },
+    {
+      "file": "src/core/session/session-manager.ts",
+      "symbols": ["writeSessionMessage", "openInboundDb", "openOutboundDb", "openOutboundDbRw"]
+    }
+  ]
+}

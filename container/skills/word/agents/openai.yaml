@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Word'
+  short_description: 'Find article phrases and save them with sources'
+  default_prompt: 'Use /word to locate this phrase in the current article and save it with the source quote.'

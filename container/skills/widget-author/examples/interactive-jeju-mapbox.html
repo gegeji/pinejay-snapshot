@@ -1,0 +1,92 @@
+<div id="jeju-map-widget" data-nanoclaw-mapbox style="width:100%;box-sizing:border-box">
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.26.0/mapbox-gl.css" rel="stylesheet">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+    <div>
+      <h3 style="margin:0">KDD 2026 济州地图</h3>
+      <div id="jeju-status" style="color:var(--muted-foreground);margin-top:2px">正在载入地图</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="jeju-overview" type="button">济州岛概览</button>
+      <button id="jeju-venue" type="button" class="primary">ICC Jeju</button>
+    </div>
+  </div>
+  <div id="jeju-map" style="position:relative;width:100%;height:520px;border-radius:var(--radius);overflow:hidden;background:var(--muted)" role="application" aria-label="可平移、缩放并跨窗口同步的济州岛 Mapbox 地图"></div>
+  <div style="display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:12px;align-items:end;margin-top:10px">
+    <label for="jeju-zoom">缩放级别 <span id="jeju-zoom-value">9.0</span>
+      <input id="jeju-zoom" type="range" min="7" max="16" step="0.1" value="9" style="width:100%">
+    </label>
+    <div id="jeju-selection" style="color:var(--muted-foreground)">选择地图上的地点查看详情</div>
+  </div>
+</div>
+<script>
+(function(){
+  var DEFAULT_STATE={
+    camera:{center:[126.53,33.36],zoom:9,bearing:0,pitch:0},
+    selectedPlaceId:'icc-jeju',
+    places:[
+      {id:'icc-jeju',name:'ICC Jeju',kind:'会场',coordinates:[126.4244958917,33.2412740186],crs:'WGS-84',countryCode:'KR',sourceUrl:'https://data.visitkorea.or.kr/linkedview/130877'},
+      {id:'jeju-airport',name:'济州国际机场',kind:'交通',coordinates:[126.4930,33.5104],crs:'WGS-84',countryCode:'KR',sourceUrl:'https://www.airport.co.kr/jejueng/index.do'},
+      {id:'hallasan',name:'汉拿山',kind:'自然',coordinates:[126.5333,33.3617],crs:'WGS-84',countryCode:'KR',sourceUrl:'https://www.jeju.go.kr/hallasan/index.htm'},
+      {id:'seongsan',name:'城山日出峰',kind:'自然',coordinates:[126.9425,33.4580],crs:'WGS-84',countryCode:'KR',sourceUrl:'https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500349'}
+    ]
+  };
+  var map=null,markers=[],current=DEFAULT_STATE,applyingRemote=false,releaseTimer=null;
+  function clone(value){return JSON.parse(JSON.stringify(value));}
+  function normalized(value){
+    var s=value&&value.camera&&Array.isArray(value.camera.center)?clone(value):clone(DEFAULT_STATE);
+    if(!Array.isArray(s.places))s.places=clone(DEFAULT_STATE.places);
+    return s;
+  }
+  function camera(){
+    var c=map.getCenter();
+    return {center:[+c.lng.toFixed(6),+c.lat.toFixed(6)],zoom:+map.getZoom().toFixed(2),bearing:+map.getBearing().toFixed(2),pitch:+map.getPitch().toFixed(2)};
+  }
+  function selection(){
+    var p=current.places.filter(function(x){return x.id===current.selectedPlaceId;})[0];
+    document.getElementById('jeju-selection').textContent=p?p.kind+' · '+p.name:'选择地图上的地点查看详情';
+  }
+  function emit(){
+    if(!map||applyingRemote)return;
+    current.camera=camera();
+    document.getElementById('jeju-zoom').value=String(current.camera.zoom);
+    document.getElementById('jeju-zoom-value').textContent=current.camera.zoom.toFixed(1);
+    if(window.nanoclawSetState)window.nanoclawSetState(clone(current),'user');
+  }
+  function selectPlace(id,drive){
+    current.selectedPlaceId=id;
+    selection();
+    if(drive&&window.nanoclawSetState)window.nanoclawSetState(clone(current),'user');
+  }
+  function project(value){
+    current=normalized(value);
+    selection();
+    if(!map)return;
+    applyingRemote=true;
+    clearTimeout(releaseTimer);
+    map.jumpTo(current.camera);
+    document.getElementById('jeju-zoom').value=String(current.camera.zoom);
+    document.getElementById('jeju-zoom-value').textContent=Number(current.camera.zoom).toFixed(1);
+    releaseTimer=setTimeout(function(){applyingRemote=false;},250);
+  }
+  window.initNanoclawJejuMap=function(){
+    var status=document.getElementById('jeju-status');
+    if(!window.nanoclawMapboxToken){status.textContent='未配置 Mapbox 公共 token';return;}
+    if(!window.mapboxgl||!mapboxgl.supported()){status.textContent='当前浏览器无法运行 Mapbox GL';return;}
+    current=normalized(window.nanoclawState&&window.nanoclawState());
+    map=new mapboxgl.Map({container:'jeju-map',accessToken:window.nanoclawMapboxToken,style:'mapbox://styles/mapbox/streets-v12',center:current.camera.center,zoom:current.camera.zoom,bearing:current.camera.bearing,pitch:current.camera.pitch,attributionControl:true});
+    map.addControl(new mapboxgl.NavigationControl(),'top-right');
+    current.places.forEach(function(place){
+      var marker=new mapboxgl.Marker().setLngLat(place.coordinates).setPopup(new mapboxgl.Popup({offset:24}).setText(place.name+' · '+place.kind)).addTo(map);
+      marker.getElement().addEventListener('click',function(){selectPlace(place.id,true);});
+      markers.push(marker);
+    });
+    map.on('load',function(){status.textContent='已同步 · 拖动或缩放会保存到所有视图';selection();emit();});
+    map.on('moveend',emit);
+    document.getElementById('jeju-overview').addEventListener('click',function(){map.easeTo({center:[126.53,33.36],zoom:9,bearing:0,pitch:0});});
+    document.getElementById('jeju-venue').addEventListener('click',function(){selectPlace('icc-jeju',false);map.easeTo({center:[126.4244958917,33.2412740186],zoom:14,bearing:0,pitch:35});});
+    document.getElementById('jeju-zoom').addEventListener('input',function(){document.getElementById('jeju-zoom-value').textContent=Number(this.value).toFixed(1);map.setZoom(Number(this.value));});
+    document.addEventListener('nanoclaw:state',function(e){if(e.detail)project(e.detail);});
+  };
+})();
+</script>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.26.0/mapbox-gl.js" onload="window.initNanoclawJejuMap()"></script>

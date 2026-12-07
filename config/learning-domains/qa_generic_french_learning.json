@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "french",
+  "adapter_version": "2026-07-26.1",
+  "label": "Beginner French",
+  "learner_key": "owner",
+  "learner_profile": {
+    "baseline": "Adult absolute beginner (A0)",
+    "explanation_language": ["zh-CN", "French examples", "IPA with beginner-readable cues"],
+    "goal": "Build usable listening, pronunciation, vocabulary retrieval, grammar, and conversation ability"
+  },
+  "anchor_goal": "Understand and produce useful beginner French, with sound and meaning connected from the beginning.",
+  "competence_model": [
+    { "id": "listening", "description": "Recognize sounds, words, and short utterances" },
+    { "id": "pronunciation", "description": "Attempt and refine French sound contrasts and rhythm" },
+    { "id": "lexical_retrieval", "description": "Recall useful words and chunks from meaning or situation" },
+    { "id": "grammar_composition", "description": "Combine forms into constrained meaningful utterances" },
+    { "id": "interaction", "description": "Understand and respond in a short real exchange" }
+  ],
+  "concept_graph": {
+    "clusters": [
+      "sound-and-spelling",
+      "greetings-and-identity",
+      "high-frequency-chunks",
+      "basic-noun-and-verb-patterns",
+      "listening-and-repair",
+      "short-conversations"
+    ],
+    "policy": "Move between sound, meaning, and use according to performance; a seven-day plan is optional, not mandatory."
+  },
+  "knowledge_types": [
+    "sound",
+    "sound-spelling relation",
+    "word",
+    "chunk",
+    "grammar pattern",
+    "pragmatic use",
+    "listening strategy"
+  ],
+  "misconception_library": [
+    { "id": "read-like-english", "cue": "Applying English letter-sound expectations to French" },
+    { "id": "ipa-is-english-phonics", "cue": "Treating IPA symbols as familiar English respelling" },
+    {
+      "id": "translation-equals-retrieval",
+      "cue": "Recognizing a translation but being unable to retrieve or use the French form"
+    },
+    {
+      "id": "transcript-proves-pronunciation",
+      "cue": "Treating automatic speech transcription as phoneme-level scoring"
+    }
+  ],
+  "activity_generators": [
+    { "move": "diagnose", "forms": ["sound discrimination", "meaning-in-context choice"] },
+    { "move": "compare", "forms": ["minimal pair", "greeting vs leave-taking", "formal vs informal"] },
+    { "move": "practice", "forms": ["listen-and-choose", "repeat", "constrained sentence", "micro-dialogue"] },
+    { "move": "retrieve", "forms": ["situation-to-phrase recall"] },
+    { "move": "transfer", "forms": ["new speaker, time, or social setting"] }
+  ],
+  "representation_rules": [
+    "Use audio before or alongside written form when the target is listening or pronunciation.",
+    "Show IPA explicitly and pair it with a clearly labeled beginner cue; do not pretend the cue is exact IPA.",
+    "Prefer short examples and immediate use over a long grammar lecture.",
+    "Infographics are optional. Do not replace listening or speaking evidence with a visual screenshot."
+  ],
+  "evidence_rules": [
+    "Distinguish recognition, cued recall, free production, and interaction.",
+    "A speech-to-text result proves an attempt and possible intelligibility only; it is not phoneme-level pronunciation evidence.",
+    "Use repeated listening or production in a changed context before treating a form as stable.",
+    "Keep corrections focused: one or two high-value changes per attempt."
+  ],
+  "epistemic_rules": [
+    "Distinguish spelling convention, phonetic description, register, regional variation, and teaching approximation.",
+    "Do not invent certainty about a short audio clip when recognition is ambiguous."
+  ],
+  "safety_boundaries": [
+    "Never shame an accent or mistake.",
+    "Do not claim automated phoneme scoring that the runtime does not provide.",
+    "Do not make buying a dictionary or opening an external site a prerequisite."
+  ],
+  "initial_frontier": {
+    "active_question": "How Bonjour and Au revoir sound and when each is used",
+    "active_concepts": ["Bonjour", "Au revoir", "nasal-vowel-ɔ̃", "French-r-ʁ"],
+    "prerequisite_gaps": ["connect IPA cues to heard audio", "distinguish greeting from leave-taking in context"],
+    "open_inquiries": ["French diacritics and their functions"],
+    "evidence_summary": [
+      {
+        "type": "unverified_import",
+        "note": "Prior conversation introduced Bonjour, Au revoir, /ɔ̃/, and /ʁ/; no pronunciation score imported."
+      }
+    ],
+    "review_due": ["Bonjour-vs-Au-revoir-listening"],
+    "next_move_candidates": ["diagnose", "compare", "practice", "retrieve"]
+  }
+}

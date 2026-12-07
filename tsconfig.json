@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    // α end-to-end smoke imports the container's mcp-tools/feedback.ts to
+    // exercise both surfaces of the record_feedback path in one process.
+    // The container tree sits outside this tsconfig's rootDir (./src), so
+    // tsc -p tsconfig.json (the host build) cannot compile it. Vitest is
+    // unaffected — esbuild ignores rootDir. The container tree has its own
+    // tsconfig (container/agent-runner/tsconfig.json) for its own typecheck.
+    "src/extensions/feedback/__tests__/alpha-e2e.test.ts",
+    // Hands the container's pieChart/barChart output to the Host widget routes,
+    // so it imports container code for the same reason.
+    "src/extensions/widget-renderer/chart-tools.test.ts"
+  ]
+}

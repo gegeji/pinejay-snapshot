@@ -1,0 +1,3 @@
+[test]
+# Every bun test run gets a temporary HOME and storage sandbox; see test-preload.ts.
+preload = ["./test-preload.ts"]

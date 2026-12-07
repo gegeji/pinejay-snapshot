@@ -1,0 +1,39 @@
+name: Source comment limits
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comment-lines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reject increases to per-file comment limits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          const path = 'tests/lint/comment-lines.baseline.json';
+          const previous = JSON.parse(execFileSync('git', ['show', process.env.BASE_SHA + ':' + path], { encoding: 'utf8' })).files;
+          const current = JSON.parse(readFileSync(path, 'utf8')).files;
+          for (const [file, count] of Object.entries(current)) {
+            if (count > (previous[file] ?? 0)) {
+              console.error(file + ': comment limit increased from ' + (previous[file] ?? 0) + ' to ' + count);
+              process.exitCode = 1;
+            }
+          }
+          JS
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vitest run tests/lint/source-comment-rules.test.ts

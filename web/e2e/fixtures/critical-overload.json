@@ -1,0 +1,50 @@
+{
+  "name": "critical-overload",
+  "description": "3 events: 2× container.killed (OOM/absolute-ceiling, exit 137) + 1× observability.event-write-failed. syntheticStaleSessions lists session ids expected to render as stale heartbeat — read by src/core/runtime-board/__tests__/agent-readable/ground-truth.ts.",
+  "syntheticStaleSessions": ["sess_stale_a", "sess_stale_b", "sess_stale_c"],
+  "events": [
+    {
+      "kind": "container.killed",
+      "severity": "critical",
+      "occurredAt": "2026-05-17T11:00:00Z",
+      "sessionId": "sess_stale_a",
+      "agentGroupId": "chronicle_agent",
+      "summary": "chronicle_agent container killed: absolute-ceiling exceeded (OOM, exit 137)",
+      "detail": {
+        "incarnationId": "inc_a1b2c3",
+        "reason": "absolute-ceiling",
+        "ageMs": 7200000,
+        "ceilingMs": 7200000,
+        "exitCode": 137,
+        "memoryPressureDetected": true
+      }
+    },
+    {
+      "kind": "container.killed",
+      "severity": "critical",
+      "occurredAt": "2026-05-17T11:02:00Z",
+      "sessionId": "sess_stale_b",
+      "agentGroupId": "intelligence_agent",
+      "summary": "intelligence_agent container killed: absolute-ceiling exceeded (OOM, exit 137)",
+      "detail": {
+        "incarnationId": "inc_d4e5f6",
+        "reason": "absolute-ceiling",
+        "ageMs": 7200000,
+        "ceilingMs": 7200000,
+        "exitCode": 137,
+        "memoryPressureDetected": true
+      }
+    },
+    {
+      "kind": "observability.event-write-failed",
+      "severity": "warn",
+      "occurredAt": "2026-05-17T11:03:30Z",
+      "agentGroupId": "chronicle_agent",
+      "summary": "event-write-failed: session-db-unreadable while flushing runtime event",
+      "detail": {
+        "originalKind": "session-db-unreadable",
+        "error": "SQLITE_CANTOPEN: unable to open database file"
+      }
+    }
+  ]
+}

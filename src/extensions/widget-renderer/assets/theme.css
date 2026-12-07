@@ -1,0 +1,108 @@
+/* Hiragino Sans (Japanese) ships W0–W9, and Chrome on macOS — and the server's
+   fontconfig rules that copy it — map CSS 600 to W5, while Hiragino Sans GB/TC
+   only ship W3/W6 and render 600 as W6. Matching by weight therefore mixes W5
+   and W6 inside one bold line. Pin the Japanese faces by name so every CJK
+   glyph uses W3 at 400 and W6 at 600; the bare family stays as a fallback. */
+@font-face {
+  font-family: 'NanoClaw Hiragino Sans';
+  font-weight: 400;
+  src: local('HiraginoSans-W3'), local('Hiragino Sans W3');
+}
+@font-face {
+  font-family: 'NanoClaw Hiragino Sans';
+  font-weight: 600;
+  src: local('HiraginoSans-W6'), local('Hiragino Sans W6');
+}
+:root {
+  --radius: 0.5rem;
+  --font-sans:
+    'NanoClaw Hiragino Sans', 'Hiragino Sans', 'Hiragino Sans TC', 'Hiragino Sans GB', 'Source Han Sans VF',
+    'Source Han Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 600;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --background: var(--panel-bg-canvas);
+  --foreground: var(--panel-text);
+  --card: var(--panel-bg-surface);
+  --card-foreground: var(--panel-text);
+  --popover: var(--panel-bg-surface);
+  --popover-foreground: var(--panel-text);
+  --primary: var(--panel-accent-text);
+  --primary-foreground: var(--panel-bg-surface);
+  --secondary: var(--panel-border);
+  --secondary-foreground: var(--panel-text);
+  --muted: var(--panel-border);
+  --muted-foreground: var(--panel-text-muted);
+  --accent: var(--panel-border);
+  --accent-foreground: var(--panel-accent-text);
+  --border: var(--panel-border-strong);
+  --input: var(--panel-border-strong);
+  --ring: var(--panel-accent);
+  --destructive: var(--panel-danger-text);
+  --destructive-foreground: var(--panel-bg-surface);
+  --chart-1: var(--panel-chart-1);
+  --chart-2: var(--panel-chart-2);
+  --chart-3: var(--panel-chart-3);
+  --chart-4: var(--panel-chart-4);
+  --chart-5: var(--panel-chart-5);
+  --chart-6: var(--panel-chart-6);
+  --chart-7: var(--panel-chart-7);
+  --chart-other: var(--panel-chart-other);
+
+  /* Published widgets reference the `--ctp-` names. */
+  --ctp-blue: var(--panel-link);
+  --ctp-teal: var(--panel-info);
+  --ctp-green: var(--panel-positive);
+  --ctp-yellow: var(--panel-warning);
+  --ctp-peach: var(--panel-chart-4);
+  --ctp-red: var(--panel-danger);
+  --ctp-pink: var(--panel-chart-6);
+  --ctp-mauve: var(--panel-accent-text);
+  --ctp-sky: var(--panel-chart-7);
+  --ctp-gray: var(--panel-idle);
+  /* Published widgets reference these emphasis names. */
+  --ctp-blue-emphasis: var(--ctp-blue);
+  --ctp-teal-emphasis: var(--ctp-teal);
+  --ctp-green-emphasis: var(--ctp-green);
+  --ctp-yellow-emphasis: var(--ctp-yellow);
+  --ctp-peach-emphasis: var(--ctp-peach);
+  --ctp-red-emphasis: var(--ctp-red);
+  --ctp-pink-emphasis: var(--ctp-pink);
+  --ctp-mauve-emphasis: var(--ctp-mauve);
+  --ctp-sky-emphasis: var(--ctp-sky);
+  --ctp-gray-emphasis: var(--ctp-gray);
+
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+:root:has([data-nanoclaw-paper='fixed']) {
+  color-scheme: light;
+}
+html,
+body {
+  background: var(--w-paper, var(--background));
+  color: var(--w-ink, var(--foreground));
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+/* mapbox-gl.css sets `.mapboxgl-map { font: … "Helvetica Neue", Arial … }`;
+   the author's stylesheet loads after this file, so the ID raises specificity. */
+#content .mapboxgl-map {
+  font-family: var(--font-sans);
+}
+@keyframes _fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

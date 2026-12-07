@@ -1,0 +1,156 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--w-ink, var(--foreground));
+  margin: 0.5em 0;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-bold);
+}
+h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+h5,
+h6 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+b,
+strong {
+  font-weight: var(--font-weight-bold);
+}
+p {
+  color: var(--w-ink, var(--foreground));
+  line-height: 1.55;
+  margin: 0.5em 0;
+}
+button {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+}
+button:hover {
+  filter: brightness(0.97);
+}
+button.primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: transparent;
+}
+button.destructive {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+  border-color: transparent;
+}
+button.primary:hover,
+button.destructive:hover {
+  filter: brightness(1.05);
+}
+input,
+textarea,
+select {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius);
+  font: inherit;
+}
+.card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.badge {
+  display: inline-block;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.85em;
+}
+/* `.badge.primary` is part of the widget-author interface. */
+.badge.primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* SVG diagram classes, mirroring the svg block of Alma's FORM_STYLES. */
+svg text {
+  fill: var(--foreground);
+  font-family: var(--font-sans);
+  /* `stroke` is an inherited SVG property, so a ramp group's outline would
+     otherwise reach every descendant <text>. */
+  stroke: none;
+}
+svg .node rect,
+svg .box rect {
+  fill: var(--muted);
+  stroke: var(--border);
+}
+svg .node {
+  cursor: pointer;
+}
+svg .node:hover rect {
+  opacity: 0.85;
+}
+/* SVG fills line and path black by default. */
+svg .arr,
+svg .edge {
+  stroke: var(--muted-foreground);
+  stroke-width: 1.5;
+  fill: none;
+}
+svg .leader {
+  stroke: var(--muted-foreground);
+  stroke-width: 0.5;
+  stroke-dasharray: 4 4;
+  fill: none;
+  opacity: 0.6;
+}
+svg .label {
+  font-size: 12px;
+  fill: var(--muted-foreground);
+}
+/* SVG text roles of the widget-author interface:
+   .t  title/body   14px, primary (foreground) fill
+   .ts small/anno   12px, secondary (muted) fill
+   .th heading/node 14px weight 600, primary (foreground) fill */
+svg .t {
+  font-size: 14px;
+  fill: var(--foreground);
+}
+svg .ts {
+  font-size: 12px;
+  fill: var(--muted-foreground);
+}
+svg .th {
+  font-size: 14px;
+  /* Hiragino Sans GB/TC ship only W3 and W6; CSS weight matching rounds 500
+     down to W3, so 600 is the lowest weight that selects W6. */
+  font-weight: 600;
+  fill: var(--foreground);
+}

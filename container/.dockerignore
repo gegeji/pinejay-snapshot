@@ -1,0 +1,15 @@
+agent-runner/node_modules
+agent-runner/dist
+# Source, scripts, tsconfig are mounted RO at runtime via /app/src bind
+# mount (src/core/container/container-runner.ts) — they're never baked into the image, so
+# shipping them in the build context just bloats the tar sent to the
+# daemon. The Dockerfile only COPYs agent-runner/package.json, agent-runner/bun.lock,
+# and entrypoint.sh from this tree.
+agent-runner/src
+agent-runner/scripts
+agent-runner/tsconfig.json
+# skills/ is mounted as a container skill volume; never COPYed.
+skills
+# CLAUDE.md is per-group instruction surface, copied in by group-init,
+# not part of the image.
+CLAUDE.md

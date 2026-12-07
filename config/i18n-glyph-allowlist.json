@@ -1,0 +1,17 @@
+{
+  "allowed": [
+    {
+      "key": "voiceReply.notice.standardBudget",
+      "reason": "A plain Telegram text message cannot draw an icon; the warning sign marks that the requested voice reply was replaced by text."
+    },
+    {
+      "key": "voiceReply.notice.synthesisFailed",
+      "reason": "A plain Telegram text message cannot draw an icon; the warning sign marks that the requested voice reply was replaced by text."
+    },
+    {
+      "key": "voiceReply.notice.unavailable",
+      "reason": "A plain Telegram text message cannot draw an icon; the warning sign marks that the requested voice reply was replaced by text."
+    }
+  ],
+  "pending": []
+}

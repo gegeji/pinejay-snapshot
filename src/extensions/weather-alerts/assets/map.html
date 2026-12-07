@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="WEATHER_LOCALE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title></title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.26.0/mapbox-gl.css" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #2c2e34;
+        --muted: #777c87;
+        --paper: #fff;
+        --border: #dde0e5;
+        --yellow: #f5c84c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f0f1f3;
+        font-family: 'PingFang SC', system-ui, sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #viewport {
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+      }
+      #card {
+        width: 900px;
+        height: 1120px;
+        position: relative;
+        transform-origin: top left;
+        background: #f0f1f3;
+      }
+      #map {
+        position: absolute;
+        inset: 0;
+      }
+      header {
+        position: absolute;
+        top: 40px;
+        left: 40px;
+        right: 40px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        pointer-events: none;
+        z-index: 3;
+      }
+      h1 {
+        font-size: 36px;
+        line-height: 48px;
+        letter-spacing: -1px;
+        margin: 0;
+        font-weight: 600;
+        text-shadow:
+          0 2px 10px #f0f1f3,
+          0 0 6px #f0f1f3;
+      }
+      time {
+        font-size: 21px;
+        color: var(--ink);
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 9px 16px;
+        flex-shrink: 0;
+        line-height: 26px;
+        font-variant-numeric: tabular-nums;
+        text-shadow: none;
+      }
+      time.daily-time {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 10px 18px;
+        border-radius: 24px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .period-hours {
+        color: #50555f;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 400;
+      }
+      .period-hours span + span {
+        margin-left: 0.8em;
+      }
+      .chip.daily {
+        min-width: 196px;
+        padding: 10px 12px;
+        gap: 5px;
+      }
+      .period-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .period-label {
+        width: 26px;
+        flex-shrink: 0;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .period-row .weather-icon {
+        width: 26px;
+        height: 26px;
+      }
+      .period-row .temp {
+        font-size: 26px;
+        line-height: 32px;
+        white-space: nowrap;
+      }
+      #labels,
+      #leaders {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #leaders {
+        width: 900px;
+        height: 1120px;
+      }
+      .chip {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 106px;
+        padding: 8px 10px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 2px 5px #2c2e3412;
+        color: var(--ink);
+      }
+      /* Every marker has the same white ground. The registered place is the
+         larger one with a dark border; the towns around it are smaller with a
+         light border. */
+      .chip.focus {
+        border: 1.5px solid var(--ink);
+      }
+      .chip:not(.focus) {
+        gap: 2px;
+        min-width: 84px;
+        padding: 6px 8px;
+        border-radius: 12px;
+      }
+      .chip:not(.focus) .chip-top {
+        height: 20px;
+        gap: 5px;
+      }
+      .chip:not(.focus) .place {
+        font-size: 14px;
+        line-height: 20px;
+        max-width: 150px;
+      }
+      .chip:not(.focus) .temp {
+        font-size: 24px;
+        line-height: 28px;
+      }
+      .chip:not(.focus) .weather-icon {
+        width: 22px;
+        height: 20px;
+      }
+      .chip:not(.focus) .risk-label {
+        font-size: 12px;
+        line-height: 16px;
+      }
+      .chip:not(.focus) .warning {
+        width: 20px;
+        height: 20px;
+        border-radius: 7px;
+      }
+      .chip:not(.focus) .warning svg {
+        width: 16px;
+        height: 16px;
+      }
+      .chip.daily:not(.focus) {
+        min-width: 150px;
+      }
+      .chip.daily:not(.focus) .period-label {
+        width: 28px;
+        font-size: 11px;
+        line-height: 16px;
+      }
+      .chip.daily:not(.focus) .period-row .weather-icon {
+        width: 20px;
+        height: 20px;
+      }
+      .chip.daily:not(.focus) .period-row .temp {
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .chip-top {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 7px;
+        height: 25px;
+      }
+      .place {
+        font-size: 18px;
+        line-height: 25px;
+        font-weight: 600;
+        white-space: nowrap;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .conditions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .risk-label {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .temp {
+        /* 'PingFang SC' names the face macOS falls back to for Chinese text;
+           Linux Chromium's system fallback would ignore the weight. */
+        font-family: 'Helvetica Neue', Arial, 'PingFang SC', sans-serif;
+        font-size: 34px;
+        line-height: 38px;
+        letter-spacing: -1px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      .weather-icon {
+        width: 32px;
+        height: 30px;
+        flex-shrink: 0;
+      }
+      .warning {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--yellow);
+        color: #554514;
+        border-radius: 9px;
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+      .warning svg {
+        width: 20px;
+        height: 20px;
+      }
+      .warning.orange {
+        background: #ed913f;
+      }
+      .warning.red {
+        background: #d55954;
+        color: white;
+      }
+      .warning.blue {
+        background: #91c8ee;
+      }
+      .warnings {
+        display: flex;
+        gap: 4px;
+      }
+      .temp {
+        font-family: Figtree, 'Helvetica Neue', Arial, 'PingFang SC', sans-serif;
+        font-weight: 600;
+      }
+      .mapboxgl-ctrl-bottom-right {
+        font-family: Arial, 'PingFang SC', sans-serif;
+      }
+      .mapboxgl-ctrl-attrib {
+        font-size: 11px;
+        background: #ffffffd9 !important;
+      }
+      .mapboxgl-ctrl-logo {
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="viewport">
+      <div id="card">
+        <div id="map"></div>
+        <header>
+          <h1 id="map-title"></h1>
+          <time id="time"></time>
+        </header>
+        <svg id="leaders"></svg>
+        <div id="labels"></div>
+      </div>
+    </main>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.26.0/mapbox-gl.js"></script>
+    <script type="module">
+      /* WEATHER_VISUALS */
+      function resize() {
+        const scale = Math.min(innerWidth, 900) / 900;
+        document.getElementById('card').style.transform = `scale(${scale})`;
+        document.getElementById('viewport').style.height = `${1120 * scale}px`;
+      }
+      resize();
+      addEventListener('resize', resize);
+      const rectanglesOverlap = (a, b, p = 8) =>
+        a.x < b.x + b.w + p && a.x + a.w + p > b.x && a.y < b.y + b.h + p && a.y + a.h + p > b.y;
+      const containsPoint = (r, p, margin = 7) =>
+        p.x >= r.x - margin && p.x <= r.x + r.w + margin && p.y >= r.y - margin && p.y <= r.y + r.h + margin;
+      const endpoint = (r, p) => ({
+        x: Math.max(r.x, Math.min(p.x, r.x + r.w)),
+        y: Math.max(r.y, Math.min(p.y, r.y + r.h)),
+      });
+      function segmentHitsRect(a, b, r, margin = 3) {
+        // Clip the segment against the rectangle on both axes. This catches a
+        // leader crossing a label even when neither endpoint lies inside it.
+        let lo = 0,
+          hi = 1;
+        for (const [start, delta, min, max] of [
+          [a.x, b.x - a.x, r.x - margin, r.x + r.w + margin],
+          [a.y, b.y - a.y, r.y - margin, r.y + r.h + margin],
+        ]) {
+          if (Math.abs(delta) < 1e-9) {
+            if (start < min || start > max) return false;
+            continue;
+          }
+          const t1 = (min - start) / delta,
+            t2 = (max - start) / delta;
+          lo = Math.max(lo, Math.min(t1, t2));
+          hi = Math.min(hi, Math.max(t1, t2));
+          if (lo > hi) return false;
+        }
+        return true;
+      }
+      async function main() {
+        const snapshot = WEATHER_SNAPSHOT;
+        const copy = WEATHER_COPY;
+        const badges = WEATHER_BADGES;
+        const locale = 'WEATHER_LOCALE';
+        document.title = copy.title;
+        const daily = snapshot.mode === 'daily';
+        const config = { mapboxToken: WEATHER_MAPBOX_TOKEN };
+        document.getElementById('map-title').textContent = copy.nearby;
+        const timestamp = document.getElementById('time');
+        if (daily) {
+          timestamp.classList.add('daily-time');
+          timestamp.textContent = new Intl.DateTimeFormat(locale, {
+            timeZone: 'UTC',
+            month: '2-digit',
+            day: '2-digit',
+          }).format(new Date(snapshot.forecastDate + 'T12:00:00Z'));
+          const hours = document.createElement('span');
+          hours.className = 'period-hours';
+          const periods = snapshot.places.find((p) => p.focus).periods;
+          const hourFormat = new Intl.DateTimeFormat(locale, {
+            timeZone: snapshot.timeZone,
+            hour: '2-digit',
+            hourCycle: 'h23',
+          });
+          // The locale hour unit appears once, after the end of each range.
+          const hourDigits = (value) =>
+            hourFormat.formatToParts(new Date(value)).find((part) => part.type === 'hour').value;
+          for (const p of periods) {
+            const period = document.createElement('span');
+            period.textContent =
+              copy[p.key] +
+              ' ' +
+              hourDigits(p.startAt) +
+              '~' +
+              (p.key === 'night' ? copy.nextDay : '') +
+              hourFormat.format(new Date(p.endAt));
+            hours.append(period);
+          }
+          timestamp.append(hours);
+        } else
+          timestamp.textContent = new Intl.DateTimeFormat(locale, {
+            timeZone: snapshot.timeZone || 'Asia/Shanghai',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+          }).format(new Date(snapshot.observedAt));
+        mapboxgl.accessToken = config.mapboxToken;
+        const map = new mapboxgl.Map({
+          container: 'map',
+          style: 'mapbox://styles/mapbox/light-v11',
+          center: [snapshot.focus.longitude, snapshot.focus.latitude],
+          zoom: 9.85 + Math.log2(35 / snapshot.radiusKm),
+          bearing: 0,
+          pitch: 0,
+          attributionControl: false,
+          preserveDrawingBuffer: true,
+          fadeDuration: 0,
+        });
+        window.weatherMap = map;
+        map.on('error', (event) => {
+          document.documentElement.dataset.widgetRenderError = event.error?.message || 'Weather basemap could not load';
+        });
+        const hasReadings = daily || snapshot.places.some(hasWeatherReading);
+        const places = weatherDisplayPlaces(snapshot.places, daily).sort(
+          (a, b) =>
+            Number(!!b.focus) - Number(!!a.focus) || b.alerts.length - a.alerts.length || a.latitude - b.latitude,
+        );
+        const markers = places.map((p) => {
+          const node = document.createElement('div');
+          node.className = 'chip' + (p.focus ? ' focus' : '') + (daily ? ' daily' : '');
+          node.dataset.place = p.name;
+          const top = document.createElement('div');
+          top.className = 'chip-top';
+          const name = document.createElement('div');
+          name.className = 'place';
+          name.textContent = p.name;
+          top.append(name);
+          const warnings = document.createElement('div');
+          warnings.className = 'warnings';
+          for (const [alertIndex, a] of p.alerts.entries()) {
+            const severity = warningSeverity({ provider: snapshot.provider, level: a.level, type: a.type }, copy);
+            const badge = document.createElement('span');
+            badge.className = 'warning';
+            // Every marker has a white ground, so the badge never needs the dark-ground colors.
+            Object.assign(badge.style, warningBadgeStyle(severity, false));
+            badge.title = badges[p.id][alertIndex];
+            badge.setAttribute('aria-label', badge.title);
+            badge.innerHTML = weatherSvg(warningKind(a.type || ''), true);
+            warnings.append(badge);
+          }
+          top.append(warnings);
+          node.append(top);
+          if (daily) {
+            for (const period of p.periods) {
+              const row = document.createElement('div');
+              row.className = 'period-row';
+              const label = document.createElement('span');
+              label.className = 'period-label';
+              label.textContent = copy[period.key];
+              const icon = document.createElement('span');
+              icon.innerHTML = weatherSvg(weatherKindFromQWeather(period.conditionCode, period.key === 'day'));
+              icon.firstElementChild.classList.add('weather-icon');
+              const kind = weatherKindFromQWeather(period.conditionCode, period.key === 'day');
+              const conditionText = copy.conditions[kind] ?? period.conditionText;
+              icon.firstElementChild.setAttribute('aria-label', conditionText);
+              const temp = document.createElement('span');
+              temp.className = 'temp';
+              const low = Math.round(period.lowC),
+                high = Math.round(period.highC);
+              temp.textContent = (low === high ? String(low) : low + '~' + high) + '°';
+              const condition = document.createElement('span');
+              condition.className = 'period-label';
+              condition.style.width = 'auto';
+              condition.textContent = conditionText;
+              row.append(label, icon.firstElementChild, condition, temp);
+              node.append(row);
+            }
+          } else {
+            const presentation = currentWeatherPresentation(
+              {
+                weather: p.weather,
+                alerts: p.weatherAlerts ?? p.alerts,
+                provider: snapshot.provider,
+              },
+              copy,
+            );
+            if (hasWeatherReading(p) || presentation.label) {
+              const conditions = document.createElement('div');
+              conditions.className = 'conditions';
+              conditions.innerHTML = weatherSvg(presentation.kind);
+              conditions.firstElementChild.classList.add('weather-icon');
+              conditions.firstElementChild.setAttribute(
+                'aria-label',
+                presentation.label ?? copy.conditions[presentation.kind] ?? copy.unknown,
+              );
+              if (hasWeatherReading(p)) {
+                const temp = document.createElement('span');
+                temp.className = 'temp';
+                temp.textContent = p.weather.temperatureC === null ? '?' : Math.round(p.weather.temperatureC) + '°';
+                conditions.append(temp);
+              }
+              node.append(conditions);
+              if (presentation.label) {
+                const risk = document.createElement('div');
+                risk.className = 'risk-label';
+                risk.textContent = presentation.label;
+                node.append(risk);
+              }
+            }
+          }
+          document.getElementById('labels').append(node);
+          return { p, node };
+        });
+        function placeLabels(budget = daily ? 8 : 18) {
+          // Map move handlers pass an event. Explicit numeric budgets are used
+          // only to retry a dense coastal layout with fewer ordinary chips.
+          if (typeof budget !== 'number') budget = daily ? 8 : 18;
+          // With no temperature source, show only the minimum warning coverage
+          // instead of filling the map with empty ordinary-weather chips.
+          if (!hasReadings) budget = 0;
+          // A phone-sized overview cannot carry every township as a full card.
+          // Keep every visible warning, then maximize geographic coverage with
+          // ordinary-weather labels. Zooming recomputes selection within view.
+          const visible = markers.filter(({ p }) => {
+            const a = map.project([p.longitude, p.latitude]);
+            return a.x >= 16 && a.x <= 884 && a.y >= 112 && a.y <= 1070;
+          });
+          const selected = selectWeatherMarkers(visible, budget, (p) => map.project([p.longitude, p.latitude]));
+          for (const { node } of markers) node.style.visibility = 'hidden';
+          // Place constrained edge/cluster labels first. Geographic sampling is
+          // already fixed above and does not depend on a lucky layout attempt.
+          const edgeRoom = ({ p }) => {
+            const a = map.project([p.longitude, p.latitude]);
+            return Math.min(a.x - 20, 880 - a.x, a.y - 110, 1072 - a.y);
+          };
+          selected.sort(
+            (a, b) =>
+              Number(!!b.p.focus) - Number(!!a.p.focus) ||
+              b.p.alerts.length - a.p.alerts.length ||
+              edgeRoom(a) - edgeRoom(b),
+          );
+          const occupied = [],
+            leader = [];
+          const unplaced = [];
+          const rects = [];
+          const anchors = selected.map(({ p }) => ({ name: p.name, ...map.project([p.longitude, p.latitude]) }));
+          const segments = [];
+          for (const { p, node } of selected) {
+            const pt = map.project([p.longitude, p.latitude]),
+              w = node.offsetWidth,
+              h = node.offsetHeight;
+            // Anchors stay at sourced coordinates. Only captions move, with a leader when
+            // the closest placement conflicts; no weather point is moved for appearance.
+            const offsets = [
+              [0, -14],
+              [0, h + 14],
+              [-w / 2 - 18, h / 2],
+              [w / 2 + 18, h / 2],
+              [-w / 2 - 18, -14],
+              [w / 2 + 18, -14],
+              [-w / 2 - 18, h + 14],
+              [w / 2 + 18, h + 14],
+              [-w - 24, -14],
+              [w + 24, -14],
+              [0, -h - 28],
+              [0, 2 * h + 28],
+            ];
+            const extra = [];
+            for (let dx = -240; dx <= 240; dx += 24) for (let dy = -200; dy <= 280; dy += 24) extra.push([dx, dy]);
+            extra.sort((a, b) => a[0] ** 2 + (a[1] + 14) ** 2 - b[0] ** 2 - (b[1] + 14) ** 2);
+            offsets.push(...extra);
+            const candidates = offsets.map(([dx, dy], i) => ({ x: pt.x - w / 2 + dx, y: pt.y - h + dy, w, h, i }));
+            const rect = candidates.find(
+              (r) =>
+                r.x >= 20 &&
+                r.x + r.w <= 880 &&
+                r.y >= 110 &&
+                r.y + r.h <= 1072 &&
+                !occupied.some((o) => rectanglesOverlap(r, o)) &&
+                !anchors.some((a) => containsPoint(r, a)) &&
+                !occupied.some((o) => segmentHitsRect(pt, endpoint(r, pt), o)) &&
+                !segments.some((s) => segmentHitsRect(s.a, s.b, r)),
+            );
+            if (!rect) {
+              node.style.visibility = 'hidden';
+              unplaced.push(p.name);
+              continue;
+            }
+            node.style.visibility = 'visible';
+            node.style.left = rect.x + 'px';
+            node.style.top = rect.y + 'px';
+            occupied.push(rect);
+            rects.push({ name: p.name, ...rect });
+            const end = endpoint(rect, pt);
+            const endX = end.x,
+              endY = end.y;
+            segments.push({ name: p.name, a: pt, b: end });
+            leader.push(
+              `<path d="M${pt.x},${pt.y}L${endX},${endY}" stroke="#858b96" stroke-width="1.6"/><circle cx="${pt.x}" cy="${pt.y}" r="${p.focus ? 5 : 3.5}" fill="${p.focus ? '#2c2e34' : '#858b96'}" stroke="#ffffff" stroke-width="1.5"/>`,
+            );
+          }
+          if (unplaced.length && budget > (daily ? 5 : 8)) return placeLabels(budget - 1);
+          document.getElementById('leaders').innerHTML = leader.join('');
+          const overlaps = [];
+          for (let i = 0; i < rects.length; i++)
+            for (let j = i + 1; j < rects.length; j++)
+              if (rectanglesOverlap(rects[i], rects[j], 0)) overlaps.push([rects[i].name, rects[j].name]);
+          window.weatherChecks = {
+            mode: daily ? 'daily' : 'current',
+            visibleBasemapSymbols: map
+              .getStyle()
+              .layers.filter((layer) => layer.type === 'symbol' && layer.layout?.visibility !== 'none')
+              .map((layer) => layer.id),
+            available: markers.length,
+            budget,
+            expected: selected.length,
+            placed: rects.length,
+            allPlaced: unplaced.length === 0,
+            unplaced,
+            overlaps,
+            omittedWarnings: snapshot.alerts
+              .filter(
+                (a) =>
+                  !selected.some((m) => m.p.alerts.some((b) => (a.identifier || a.file) === (b.identifier || b.file))),
+              )
+              .map((a) => a.areaName),
+            coveredAnchors: anchors.flatMap((a) =>
+              rects.filter((r) => containsPoint(r, a, 0)).map((r) => [a.name, r.name]),
+            ),
+            crossedLabels: segments.flatMap((s) =>
+              rects.filter((r) => r.name !== s.name && segmentHitsRect(s.a, s.b, r, 0)).map((r) => [s.name, r.name]),
+            ),
+            rects,
+          };
+        }
+        map.on('load', () => {
+          const coverageZoom = weatherCoverageZoom(places, map.getZoom(), (p) =>
+            map.project([p.longitude, p.latitude]),
+          );
+          if (coverageZoom < map.getZoom()) map.setZoom(coverageZoom);
+          for (const layer of map.getStyle().layers) {
+            if (layer.type === 'symbol') {
+              map.setLayoutProperty(layer.id, 'visibility', 'none');
+            }
+            if (layer.id === 'background') map.setPaintProperty(layer.id, 'background-color', '#f0f1f3');
+            if (layer.id === 'water') map.setPaintProperty(layer.id, 'fill-color', '#bedbe2');
+          }
+          placeLabels();
+          map.on('move', placeLabels);
+          map.once('idle', async () => {
+            await document.fonts.ready;
+            placeLabels();
+            const checks = window.weatherChecks;
+            if (
+              !checks.allPlaced ||
+              checks.overlaps.length ||
+              checks.omittedWarnings.length ||
+              checks.coveredAnchors.length ||
+              checks.crossedLabels.length ||
+              checks.visibleBasemapSymbols.length
+            ) {
+              document.documentElement.dataset.widgetRenderError =
+                'Weather labels could not be displayed completely: ' +
+                JSON.stringify({
+                  expected: checks.expected,
+                  placed: checks.placed,
+                  unplaced: checks.unplaced,
+                  omittedWarnings: checks.omittedWarnings,
+                });
+              return;
+            }
+            window.weatherReady = true;
+            document.documentElement.dataset.widgetReady = 'true';
+          });
+        });
+      }
+      main().catch((error) => {
+        console.error(error);
+        window.weatherError = error.message;
+        document.documentElement.dataset.widgetRenderError = error.message;
+      });
+    </script>
+  </body>
+</html>

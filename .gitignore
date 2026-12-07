@@ -1,0 +1,86 @@
+# Dependencies
+# Verification worktrees link installed dependencies; ignore directories and symlinks.
+node_modules
+.npm-cache/
+# pnpm content-addressable store (created when running in sandbox mode)
+.pnpm-store/
+# Build output
+dist/
+web/dist/
+
+# Local data & auth
+store/
+data/
+logs/
+cache/
+config/email-accounts.yaml
+config/curation_rules.md.lock/
+# Timestamped curation-rule backups written by the curation-lock path — runtime
+# artifacts, same rationale as the .lock/ dir above.
+config/.curation_rules.bak/
+# Stage 6a: the live curation rules moved to the config root
+# (~/.nanoclaw/config/curation_rules.md). This path is ignored rather than just
+# untracked so a leftover copy from an older checkout cannot silently reappear
+# in a commit — the product seed is config/curation_rules.template.md.
+config/curation_rules.md
+
+# Groups - per-installation state, not tracked
+groups/*
+# Personal profiles and generated shared context stay in installation storage.
+# dev_worker/CLAUDE.md is the worker identity template — tracked so new installs
+# get the correct role/skill contract without a manual setup step.
+!groups/dev_worker/
+groups/dev_worker/*
+!groups/dev_worker/CLAUDE.md
+
+# Private instructions and generated shared notes never belong to product Git.
+**/CLAUDE.local.md
+**/.claude-shared.md
+**/.claude-fragments/
+
+# Secrets
+*.keys.json
+.env
+.env*
+
+# Container prebuilt binaries (e.g. typst-aarch64.tar.xz) — fetched by build script, never committed
+container/*.tar.xz
+container/*.tar.gz
+
+# Temp files
+.tmp-*
+__pycache__/
+*.py[cod]
+.worktrees/
+coordination/local-sessions.json
+coordination/audit.jsonl
+coordination/*.lock
+coordination/*.json
+coordination/*.md
+.context/
+web/prototypes/
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+# JetBrains Junie assistant working dir (per-install skill/plan mirror)
+.junie/
+
+# Skills system (local per-installation state)
+.nanoclaw/
+
+# Local agent/tool state
+.codex/
+.antigravitycli/
+.claude/worktrees/
+
+agents-sdk-docs
+
+# Brainstorming visual companion artifacts
+.superpowers/
+
+# Docs archival manifest cache: local working files, not tracked.
+.docs-archive/

@@ -1,0 +1,2032 @@
+{
+  "qweather": {
+    "source": "https://dev.qweather.com/docs/api/warning/alert-events/",
+    "retrievedAt": "2026-09-24",
+    "events": [
+      {
+        "code": "1001",
+        "name": "台风"
+      },
+      {
+        "code": "1002",
+        "name": "龙卷风"
+      },
+      {
+        "code": "1003",
+        "name": "暴雨"
+      },
+      {
+        "code": "1004",
+        "name": "暴雪"
+      },
+      {
+        "code": "1005",
+        "name": "寒潮"
+      },
+      {
+        "code": "1006",
+        "name": "大风"
+      },
+      {
+        "code": "1007",
+        "name": "沙尘暴"
+      },
+      {
+        "code": "1008",
+        "name": "低温冻害"
+      },
+      {
+        "code": "1009",
+        "name": "高温"
+      },
+      {
+        "code": "1010",
+        "name": "热浪"
+      },
+      {
+        "code": "1011",
+        "name": "干热风"
+      },
+      {
+        "code": "1012",
+        "name": "下击暴流"
+      },
+      {
+        "code": "1013",
+        "name": "雪崩"
+      },
+      {
+        "code": "1014",
+        "name": "雷电"
+      },
+      {
+        "code": "1015",
+        "name": "冰雹"
+      },
+      {
+        "code": "1016",
+        "name": "霜冻"
+      },
+      {
+        "code": "1017",
+        "name": "大雾"
+      },
+      {
+        "code": "1018",
+        "name": "低空风切变"
+      },
+      {
+        "code": "1019",
+        "name": "霾"
+      },
+      {
+        "code": "1020",
+        "name": "雷雨大风"
+      },
+      {
+        "code": "1021",
+        "name": "道路结冰"
+      },
+      {
+        "code": "1022",
+        "name": "干旱"
+      },
+      {
+        "code": "1023",
+        "name": "海上大风"
+      },
+      {
+        "code": "1024",
+        "name": "高温中暑"
+      },
+      {
+        "code": "1025",
+        "name": "森林火险"
+      },
+      {
+        "code": "1026",
+        "name": "草原火险"
+      },
+      {
+        "code": "1027",
+        "name": "冰冻"
+      },
+      {
+        "code": "1028",
+        "name": "空间天气"
+      },
+      {
+        "code": "1029",
+        "name": "重污染"
+      },
+      {
+        "code": "1030",
+        "name": "低温雨雪冰冻"
+      },
+      {
+        "code": "1031",
+        "name": "强对流"
+      },
+      {
+        "code": "1032",
+        "name": "臭氧"
+      },
+      {
+        "code": "1033",
+        "name": "大雪"
+      },
+      {
+        "code": "1034",
+        "name": "寒冷"
+      },
+      {
+        "code": "1035",
+        "name": "连阴雨"
+      },
+      {
+        "code": "1036",
+        "name": "渍涝风险"
+      },
+      {
+        "code": "1037",
+        "name": "地质灾害"
+      },
+      {
+        "code": "1038",
+        "name": "强降雨"
+      },
+      {
+        "code": "1039",
+        "name": "强降温"
+      },
+      {
+        "code": "1040",
+        "name": "雪灾"
+      },
+      {
+        "code": "1041",
+        "name": "森林（草原）火险"
+      },
+      {
+        "code": "1042",
+        "name": "医疗气象"
+      },
+      {
+        "code": "1043",
+        "name": "雷暴"
+      },
+      {
+        "code": "1044",
+        "name": "停课信号"
+      },
+      {
+        "code": "1045",
+        "name": "停工信号"
+      },
+      {
+        "code": "1046",
+        "name": "海上风险"
+      },
+      {
+        "code": "1047",
+        "name": "春季沙尘天气"
+      },
+      {
+        "code": "1048",
+        "name": "降温"
+      },
+      {
+        "code": "1049",
+        "name": "台风暴雨"
+      },
+      {
+        "code": "1050",
+        "name": "严寒"
+      },
+      {
+        "code": "1051",
+        "name": "沙尘"
+      },
+      {
+        "code": "1052",
+        "name": "海上雷雨大风"
+      },
+      {
+        "code": "1053",
+        "name": "海上大雾"
+      },
+      {
+        "code": "1054",
+        "name": "海上雷电"
+      },
+      {
+        "code": "1055",
+        "name": "海上台风"
+      },
+      {
+        "code": "1056",
+        "name": "低温"
+      },
+      {
+        "code": "1057",
+        "name": "道路冰雪"
+      },
+      {
+        "code": "1058",
+        "name": "雷暴大风"
+      },
+      {
+        "code": "1059",
+        "name": "持续低温"
+      },
+      {
+        "code": "1060",
+        "name": "能见度不良"
+      },
+      {
+        "code": "1061",
+        "name": "浓浮沉"
+      },
+      {
+        "code": "1062",
+        "name": "海区大风"
+      },
+      {
+        "code": "1063",
+        "name": "短历时强降水"
+      },
+      {
+        "code": "1064",
+        "name": "短时强降雨"
+      },
+      {
+        "code": "1065",
+        "name": "海区大雾"
+      },
+      {
+        "code": "1066",
+        "name": "中暑气象条件"
+      },
+      {
+        "code": "1067",
+        "name": "重污染天气"
+      },
+      {
+        "code": "1068",
+        "name": "一氧化碳中毒气象条件"
+      },
+      {
+        "code": "1069",
+        "name": "感冒等呼吸道疾病气象条件"
+      },
+      {
+        "code": "1071",
+        "name": "腹泻等肠道疾病气象条件"
+      },
+      {
+        "code": "1072",
+        "name": "心脑血管疾病气象条件"
+      },
+      {
+        "code": "1073",
+        "name": "洪涝灾害气象风险"
+      },
+      {
+        "code": "1074",
+        "name": "重污染气象条件"
+      },
+      {
+        "code": "1075",
+        "name": "城市内涝气象风险"
+      },
+      {
+        "code": "1076",
+        "name": "洪水灾害气象风险"
+      },
+      {
+        "code": "1077",
+        "name": "森林火险气象风险"
+      },
+      {
+        "code": "1078",
+        "name": "气象干旱"
+      },
+      {
+        "code": "1079",
+        "name": "农业气象风险"
+      },
+      {
+        "code": "1080",
+        "name": "强季风"
+      },
+      {
+        "code": "1081",
+        "name": "电线积冰"
+      },
+      {
+        "code": "1082",
+        "name": "脑卒中气象风险"
+      },
+      {
+        "code": "1084",
+        "name": "森林（草原）火灾气象风险"
+      },
+      {
+        "code": "1085",
+        "name": "雷雨强风"
+      },
+      {
+        "code": "1086",
+        "name": "低温凝冻"
+      },
+      {
+        "code": "1087",
+        "name": "低温冷害"
+      },
+      {
+        "code": "1088",
+        "name": "全国农业气象灾害风险"
+      },
+      {
+        "code": "1089",
+        "name": "冬小麦干热风灾害风险预警"
+      },
+      {
+        "code": "1201",
+        "name": "洪水"
+      },
+      {
+        "code": "1202",
+        "name": "内涝"
+      },
+      {
+        "code": "1203",
+        "name": "水库重大险情"
+      },
+      {
+        "code": "1204",
+        "name": "堤防重大险情"
+      },
+      {
+        "code": "1205",
+        "name": "凌汛灾害"
+      },
+      {
+        "code": "1206",
+        "name": "渍涝"
+      },
+      {
+        "code": "1207",
+        "name": "洪涝"
+      },
+      {
+        "code": "1208",
+        "name": "枯水"
+      },
+      {
+        "code": "1209",
+        "name": "中小河流洪水和山洪气象风险"
+      },
+      {
+        "code": "1210",
+        "name": "农村人畜饮水困难"
+      },
+      {
+        "code": "1211",
+        "name": "中小河流洪水气象风险"
+      },
+      {
+        "code": "1212",
+        "name": "防汛抗旱风险提示"
+      },
+      {
+        "code": "1213",
+        "name": "城市内涝风险"
+      },
+      {
+        "code": "1214",
+        "name": "山洪灾害事件"
+      },
+      {
+        "code": "1215",
+        "name": "农业干旱"
+      },
+      {
+        "code": "1216",
+        "name": "城镇缺水"
+      },
+      {
+        "code": "1217",
+        "name": "生态干旱"
+      },
+      {
+        "code": "1218",
+        "name": "灾害风险预警"
+      },
+      {
+        "code": "1219",
+        "name": "山洪灾害气象风险"
+      },
+      {
+        "code": "1221",
+        "name": "水利旱情"
+      },
+      {
+        "code": "1241",
+        "name": "滑坡事件"
+      },
+      {
+        "code": "1242",
+        "name": "泥石流事件"
+      },
+      {
+        "code": "1243",
+        "name": "山体崩塌事件"
+      },
+      {
+        "code": "1244",
+        "name": "地面塌陷事件"
+      },
+      {
+        "code": "1245",
+        "name": "地裂缝事件"
+      },
+      {
+        "code": "1246",
+        "name": "地面沉降事件"
+      },
+      {
+        "code": "1247",
+        "name": "火山喷发事件"
+      },
+      {
+        "code": "1248",
+        "name": "地质灾害气象风险"
+      },
+      {
+        "code": "1249",
+        "name": "地质灾害气象"
+      },
+      {
+        "code": "1250",
+        "name": "地质灾害"
+      },
+      {
+        "code": "1251",
+        "name": "地质灾害风险"
+      },
+      {
+        "code": "1271",
+        "name": "空气污染事件"
+      },
+      {
+        "code": "1272",
+        "name": "空气重污染"
+      },
+      {
+        "code": "1273",
+        "name": "大气污染"
+      },
+      {
+        "code": "1274",
+        "name": "重污染天气"
+      },
+      {
+        "code": "1601",
+        "name": "炎热"
+      },
+      {
+        "code": "1602",
+        "name": "强烈季风信号"
+      },
+      {
+        "code": "1603",
+        "name": "山泥倾泻"
+      },
+      {
+        "code": "1604",
+        "name": "热带气旋"
+      },
+      {
+        "code": "1605",
+        "name": "火灾危险"
+      },
+      {
+        "code": "1606",
+        "name": "新界北部水浸特别报告"
+      },
+      {
+        "code": "1607",
+        "name": "寒冷天气"
+      },
+      {
+        "code": "1608",
+        "name": "雷暴"
+      },
+      {
+        "code": "1609",
+        "name": "暴雨"
+      },
+      {
+        "code": "1610",
+        "name": "霜冻"
+      },
+      {
+        "code": "1701",
+        "name": "低温"
+      },
+      {
+        "code": "1702",
+        "name": "强风"
+      },
+      {
+        "code": "1703",
+        "name": "降雨"
+      },
+      {
+        "code": "1704",
+        "name": "台风"
+      },
+      {
+        "code": "1705",
+        "name": "浓雾"
+      },
+      {
+        "code": "1706",
+        "name": "雷雨"
+      },
+      {
+        "code": "1707",
+        "name": "高温"
+      },
+      {
+        "code": "1708",
+        "name": "淹水"
+      },
+      {
+        "code": "1709",
+        "name": "河川高水位"
+      },
+      {
+        "code": "1710",
+        "name": "枯旱"
+      },
+      {
+        "code": "1801",
+        "name": "强烈季风信号（黑球）"
+      },
+      {
+        "code": "1802",
+        "name": "风暴潮"
+      },
+      {
+        "code": "1803",
+        "name": "热带气旋"
+      },
+      {
+        "code": "1804",
+        "name": "暴雨"
+      },
+      {
+        "code": "1805",
+        "name": "雷暴"
+      },
+      {
+        "code": "2001",
+        "name": "大风"
+      },
+      {
+        "code": "2002",
+        "name": "强降雪和结冰"
+      },
+      {
+        "code": "2003",
+        "name": "大雾"
+      },
+      {
+        "code": "2004",
+        "name": "海岸风险"
+      },
+      {
+        "code": "2005",
+        "name": "森林火险"
+      },
+      {
+        "code": "2006",
+        "name": "雨"
+      },
+      {
+        "code": "2007",
+        "name": "大雨洪水"
+      },
+      {
+        "code": "2029",
+        "name": "雷暴"
+      },
+      {
+        "code": "2030",
+        "name": "高温"
+      },
+      {
+        "code": "2031",
+        "name": "低温"
+      },
+      {
+        "code": "2032",
+        "name": "雪崩"
+      },
+      {
+        "code": "2033",
+        "name": "洪水"
+      },
+      {
+        "code": "2050",
+        "name": "大雨"
+      },
+      {
+        "code": "2051",
+        "name": "大风"
+      },
+      {
+        "code": "2052",
+        "name": "大雪"
+      },
+      {
+        "code": "2053",
+        "name": "Zonda wind"
+      },
+      {
+        "code": "2054",
+        "name": "暴风"
+      },
+      {
+        "code": "2070",
+        "name": "扬尘风"
+      },
+      {
+        "code": "2071",
+        "name": "强地面风"
+      },
+      {
+        "code": "2072",
+        "name": "炎热"
+      },
+      {
+        "code": "2073",
+        "name": "夜间炎热"
+      },
+      {
+        "code": "2074",
+        "name": "寒冷"
+      },
+      {
+        "code": "2075",
+        "name": "雷暴和闪电"
+      },
+      {
+        "code": "2076",
+        "name": "冰雹风暴"
+      },
+      {
+        "code": "2077",
+        "name": "海况风险"
+      },
+      {
+        "code": "2078",
+        "name": "渔业风险"
+      },
+      {
+        "code": "2079",
+        "name": "大雪"
+      },
+      {
+        "code": "2080",
+        "name": "沙尘暴"
+      },
+      {
+        "code": "2081",
+        "name": "热浪"
+      },
+      {
+        "code": "2082",
+        "name": "寒潮"
+      },
+      {
+        "code": "2083",
+        "name": "大雾"
+      },
+      {
+        "code": "2084",
+        "name": "强降雨"
+      },
+      {
+        "code": "2085",
+        "name": "地面霜"
+      },
+      {
+        "code": "2100",
+        "name": "大雾"
+      },
+      {
+        "code": "2101",
+        "name": "雷雨"
+      },
+      {
+        "code": "2102",
+        "name": "雷暴"
+      },
+      {
+        "code": "2103",
+        "name": "小雨"
+      },
+      {
+        "code": "2104",
+        "name": "大雨"
+      },
+      {
+        "code": "2105",
+        "name": "风"
+      },
+      {
+        "code": "2106",
+        "name": "雷暴和沙尘"
+      },
+      {
+        "code": "2107",
+        "name": "沙尘"
+      },
+      {
+        "code": "2108",
+        "name": "高海浪"
+      },
+      {
+        "code": "2109",
+        "name": "霜"
+      },
+      {
+        "code": "2111",
+        "name": "能见度降低"
+      },
+      {
+        "code": "2120",
+        "name": "低湿度"
+      },
+      {
+        "code": "2121",
+        "name": "累计降水风险"
+      },
+      {
+        "code": "2122",
+        "name": "寒潮"
+      },
+      {
+        "code": "2123",
+        "name": "龙卷风"
+      },
+      {
+        "code": "2124",
+        "name": "雷暴"
+      },
+      {
+        "code": "2125",
+        "name": "冰雹"
+      },
+      {
+        "code": "2126",
+        "name": "强降雨"
+      },
+      {
+        "code": "2127",
+        "name": "大风"
+      },
+      {
+        "code": "2128",
+        "name": "热浪"
+      },
+      {
+        "code": "2129",
+        "name": "寒冷"
+      },
+      {
+        "code": "2130",
+        "name": "霜冻"
+      },
+      {
+        "code": "2131",
+        "name": "干旱"
+      },
+      {
+        "code": "2132",
+        "name": "森林火险"
+      },
+      {
+        "code": "2133",
+        "name": "大雪"
+      },
+      {
+        "code": "2134",
+        "name": "强降温"
+      },
+      {
+        "code": "2135",
+        "name": "暴雨"
+      },
+      {
+        "code": "2150",
+        "name": "大风"
+      },
+      {
+        "code": "2152",
+        "name": "冰冻"
+      },
+      {
+        "code": "2153",
+        "name": "雷暴"
+      },
+      {
+        "code": "2154",
+        "name": "大雾"
+      },
+      {
+        "code": "2155",
+        "name": "高温"
+      },
+      {
+        "code": "2156",
+        "name": "低温"
+      },
+      {
+        "code": "2157",
+        "name": "海岸风险"
+      },
+      {
+        "code": "2158",
+        "name": "森林火险"
+      },
+      {
+        "code": "2159",
+        "name": "雪崩"
+      },
+      {
+        "code": "2160",
+        "name": "雨"
+      },
+      {
+        "code": "2161",
+        "name": "洪水"
+      },
+      {
+        "code": "2162",
+        "name": "大雨洪水"
+      },
+      {
+        "code": "2163",
+        "name": "泥石流"
+      },
+      {
+        "code": "2164",
+        "name": "沙尘暴"
+      },
+      {
+        "code": "2165",
+        "name": "冻雨和结冰"
+      },
+      {
+        "code": "2166",
+        "name": "其他"
+      },
+      {
+        "code": "2167",
+        "name": "低水位"
+      },
+      {
+        "code": "2168",
+        "name": "大雪"
+      },
+      {
+        "code": "2190",
+        "name": "雷暴"
+      },
+      {
+        "code": "2191",
+        "name": "破坏性大风"
+      },
+      {
+        "code": "2192",
+        "name": "草原火灾条件"
+      },
+      {
+        "code": "2193",
+        "name": "天气预警建议"
+      },
+      {
+        "code": "2200",
+        "name": "雷雨"
+      },
+      {
+        "code": "2201",
+        "name": "飑"
+      },
+      {
+        "code": "2202",
+        "name": "空气质量"
+      },
+      {
+        "code": "2203",
+        "name": "降雨"
+      },
+      {
+        "code": "2204",
+        "name": "大雾"
+      },
+      {
+        "code": "2205",
+        "name": "炎热"
+      },
+      {
+        "code": "2207",
+        "name": "野火"
+      },
+      {
+        "code": "2208",
+        "name": "大风"
+      },
+      {
+        "code": "2209",
+        "name": "冻雨"
+      },
+      {
+        "code": "2210",
+        "name": "龙卷风"
+      },
+      {
+        "code": "2211",
+        "name": "暴风雪"
+      },
+      {
+        "code": "2212",
+        "name": "天气预警"
+      },
+      {
+        "code": "2213",
+        "name": "冬季风暴"
+      },
+      {
+        "code": "2214",
+        "name": "冻毛毛雨"
+      },
+      {
+        "code": "2215",
+        "name": "大雪"
+      },
+      {
+        "code": "2216",
+        "name": "吹雪"
+      },
+      {
+        "code": "2217",
+        "name": "极端寒冷"
+      },
+      {
+        "code": "2218",
+        "name": "霜冻"
+      },
+      {
+        "code": "2219",
+        "name": "寒冷"
+      },
+      {
+        "code": "2220",
+        "name": "北极冷空气外流"
+      },
+      {
+        "code": "2221",
+        "name": "雪飑"
+      },
+      {
+        "code": "2300",
+        "name": "危险海域警报"
+      },
+      {
+        "code": "2301",
+        "name": "重度冷冻喷雾警报"
+      },
+      {
+        "code": "2302",
+        "name": "红旗警报"
+      },
+      {
+        "code": "2303",
+        "name": "冰冻警报"
+      },
+      {
+        "code": "2304",
+        "name": "强冰冻警报"
+      },
+      {
+        "code": "2305",
+        "name": "极寒警报"
+      },
+      {
+        "code": "2306",
+        "name": "风寒警报"
+      },
+      {
+        "code": "2307",
+        "name": "大风警报"
+      },
+      {
+        "code": "2308",
+        "name": "过热警报"
+      },
+      {
+        "code": "2309",
+        "name": "湖泊效应雪警报"
+      },
+      {
+        "code": "2311",
+        "name": "扬尘警报"
+      },
+      {
+        "code": "2312",
+        "name": "沙尘暴警报"
+      },
+      {
+        "code": "2313",
+        "name": "风暴警报"
+      },
+      {
+        "code": "2314",
+        "name": "热带风暴警报"
+      },
+      {
+        "code": "2315",
+        "name": "大风警报"
+      },
+      {
+        "code": "2316",
+        "name": "高海浪警报"
+      },
+      {
+        "code": "2317",
+        "name": "洪水警报"
+      },
+      {
+        "code": "2318",
+        "name": "湖岸洪水警报"
+      },
+      {
+        "code": "2319",
+        "name": "沿海洪水警报"
+      },
+      {
+        "code": "2320",
+        "name": "灰烬警报"
+      },
+      {
+        "code": "2321",
+        "name": "火山警报"
+      },
+      {
+        "code": "2322",
+        "name": "地震预警"
+      },
+      {
+        "code": "2323",
+        "name": "雪崩警报"
+      },
+      {
+        "code": "2324",
+        "name": "冬季风暴警报"
+      },
+      {
+        "code": "2325",
+        "name": "冰风暴警报"
+      },
+      {
+        "code": "2326",
+        "name": "暴风雪警报"
+      },
+      {
+        "code": "2327",
+        "name": "暴风雪警报"
+      },
+      {
+        "code": "2328",
+        "name": "特别海洋警报"
+      },
+      {
+        "code": "2330",
+        "name": "台风警报"
+      },
+      {
+        "code": "2331",
+        "name": "飓风警报"
+      },
+      {
+        "code": "2332",
+        "name": "飓风警报"
+      },
+      {
+        "code": "2333",
+        "name": "风暴潮警报"
+      },
+      {
+        "code": "2341",
+        "name": "山洪警报"
+      },
+      {
+        "code": "2343",
+        "name": "强雷暴警报"
+      },
+      {
+        "code": "2345",
+        "name": "强风警报"
+      },
+      {
+        "code": "2346",
+        "name": "龙卷风警报"
+      },
+      {
+        "code": "2348",
+        "name": "海啸警报"
+      },
+      {
+        "code": "2349",
+        "name": "火灾天气关注"
+      },
+      {
+        "code": "2350",
+        "name": "冰冻关注"
+      },
+      {
+        "code": "2351",
+        "name": "强冰冻关注"
+      },
+      {
+        "code": "2352",
+        "name": "风寒关注"
+      },
+      {
+        "code": "2353",
+        "name": "极寒关注"
+      },
+      {
+        "code": "2354",
+        "name": "过热关注"
+      },
+      {
+        "code": "2355",
+        "name": "大风关注"
+      },
+      {
+        "code": "2356",
+        "name": "洪水关注"
+      },
+      {
+        "code": "2357",
+        "name": "湖岸洪水关注"
+      },
+      {
+        "code": "2358",
+        "name": "沿海洪水关注"
+      },
+      {
+        "code": "2359",
+        "name": "重度冷冻喷雾关注"
+      },
+      {
+        "code": "2360",
+        "name": "危险海域关注"
+      },
+      {
+        "code": "2361",
+        "name": "冬季风暴关注"
+      },
+      {
+        "code": "2362",
+        "name": "大风警戒"
+      },
+      {
+        "code": "2363",
+        "name": "雪崩关注"
+      },
+      {
+        "code": "2364",
+        "name": "风暴关注"
+      },
+      {
+        "code": "2365",
+        "name": "热带风暴关注"
+      },
+      {
+        "code": "2366",
+        "name": "台风关注"
+      },
+      {
+        "code": "2367",
+        "name": "飓风关注"
+      },
+      {
+        "code": "2368",
+        "name": "飓风关注"
+      },
+      {
+        "code": "2369",
+        "name": "风暴潮关注"
+      },
+      {
+        "code": "2370",
+        "name": "山洪关注"
+      },
+      {
+        "code": "2371",
+        "name": "强雷暴关注"
+      },
+      {
+        "code": "2372",
+        "name": "龙卷风关注"
+      },
+      {
+        "code": "2373",
+        "name": "海啸关注"
+      },
+      {
+        "code": "2374",
+        "name": "空气不易扩散通知"
+      },
+      {
+        "code": "2375",
+        "name": "低水位通知"
+      },
+      {
+        "code": "2376",
+        "name": "冷冻喷雾通知"
+      },
+      {
+        "code": "2377",
+        "name": "冻雾通知"
+      },
+      {
+        "code": "2378",
+        "name": "灰烬通知"
+      },
+      {
+        "code": "2379",
+        "name": "霜冻通知"
+      },
+      {
+        "code": "2380",
+        "name": "大风通知"
+      },
+      {
+        "code": "2381",
+        "name": "湖风通知"
+      },
+      {
+        "code": "2382",
+        "name": "扬尘通知"
+      },
+      {
+        "code": "2383",
+        "name": "粉尘通知"
+      },
+      {
+        "code": "2384",
+        "name": "大风通知"
+      },
+      {
+        "code": "2385",
+        "name": "小型船只风险通知"
+      },
+      {
+        "code": "2386",
+        "name": "小型船只风速通知"
+      },
+      {
+        "code": "2387",
+        "name": "河流入口小型船只通知"
+      },
+      {
+        "code": "2388",
+        "name": "危险海域小型船只通知"
+      },
+      {
+        "code": "2389",
+        "name": "浓烟通知"
+      },
+      {
+        "code": "2390",
+        "name": "浓雾通知"
+      },
+      {
+        "code": "2391",
+        "name": "海浪高涨通知"
+      },
+      {
+        "code": "2392",
+        "name": "沿海洪水通知"
+      },
+      {
+        "code": "2393",
+        "name": "湖岸洪水通知"
+      },
+      {
+        "code": "2394",
+        "name": "水文通知"
+      },
+      {
+        "code": "2395",
+        "name": "洪水通知"
+      },
+      {
+        "code": "2396",
+        "name": "高温通知"
+      },
+      {
+        "code": "2397",
+        "name": "风寒通知"
+      },
+      {
+        "code": "2398",
+        "name": "冬季天气通知"
+      },
+      {
+        "code": "2399",
+        "name": "雪崩通知"
+      },
+      {
+        "code": "2400",
+        "name": "海啸通知"
+      },
+      {
+        "code": "2409",
+        "name": "洪水报告"
+      },
+      {
+        "code": "2411",
+        "name": "水文展望"
+      },
+      {
+        "code": "2412",
+        "name": "危险天气展望"
+      },
+      {
+        "code": "2413",
+        "name": "空气质量警报"
+      },
+      {
+        "code": "2414",
+        "name": "极端火灾危险"
+      },
+      {
+        "code": "2415",
+        "name": "海洋天气报告"
+      },
+      {
+        "code": "2416",
+        "name": "特殊天气报告"
+      },
+      {
+        "code": "2417",
+        "name": "湖岸洪水报告"
+      },
+      {
+        "code": "2418",
+        "name": "沿海洪水报告"
+      },
+      {
+        "code": "2419",
+        "name": "海滩危害报告"
+      },
+      {
+        "code": "2420",
+        "name": "激流报告"
+      },
+      {
+        "code": "2421",
+        "name": "热带低气压当地报告"
+      },
+      {
+        "code": "2422",
+        "name": "热带风暴当地报告"
+      },
+      {
+        "code": "2423",
+        "name": "当地台风报告"
+      },
+      {
+        "code": "2424",
+        "name": "当地飓风报告"
+      },
+      {
+        "code": "2425",
+        "name": "恶劣天气报告"
+      },
+      {
+        "code": "2426",
+        "name": "山洪暴发报告"
+      },
+      {
+        "code": "2501",
+        "name": "大雨"
+      },
+      {
+        "code": "2502",
+        "name": "暴雨"
+      },
+      {
+        "code": "2521",
+        "name": "中雨"
+      },
+      {
+        "code": "2522",
+        "name": "雨"
+      },
+      {
+        "code": "2523",
+        "name": "大雨"
+      },
+      {
+        "code": "2524",
+        "name": "雾"
+      },
+      {
+        "code": "2525",
+        "name": "扬尘"
+      },
+      {
+        "code": "2526",
+        "name": "大风"
+      },
+      {
+        "code": "2527",
+        "name": "浮尘"
+      },
+      {
+        "code": "2528",
+        "name": "活跃强风"
+      },
+      {
+        "code": "2529",
+        "name": "热浪"
+      },
+      {
+        "code": "2530",
+        "name": "寒潮"
+      },
+      {
+        "code": "2531",
+        "name": "雾"
+      },
+      {
+        "code": "2532",
+        "name": "薄雾"
+      },
+      {
+        "code": "2550",
+        "name": "大雨"
+      },
+      {
+        "code": "2551",
+        "name": "大风"
+      },
+      {
+        "code": "2552",
+        "name": "大雪"
+      },
+      {
+        "code": "2553",
+        "name": "雷暴"
+      },
+      {
+        "code": "2554",
+        "name": "道路积雪"
+      },
+      {
+        "code": "2581",
+        "name": "雷暴"
+      },
+      {
+        "code": "2601",
+        "name": "强风提示"
+      },
+      {
+        "code": "2602",
+        "name": "强风警报"
+      },
+      {
+        "code": "2603",
+        "name": "风浪提示"
+      },
+      {
+        "code": "2604",
+        "name": "风浪警报"
+      },
+      {
+        "code": "2605",
+        "name": "大雨提示"
+      },
+      {
+        "code": "2606",
+        "name": "大雨警报"
+      },
+      {
+        "code": "2607",
+        "name": "大雪提示"
+      },
+      {
+        "code": "2608",
+        "name": "大雪警报"
+      },
+      {
+        "code": "2609",
+        "name": "干燥提示"
+      },
+      {
+        "code": "2610",
+        "name": "干燥警报"
+      },
+      {
+        "code": "2611",
+        "name": "风暴潮提示"
+      },
+      {
+        "code": "2612",
+        "name": "风暴潮警报"
+      },
+      {
+        "code": "2613",
+        "name": "寒潮提示"
+      },
+      {
+        "code": "2614",
+        "name": "寒潮警报"
+      },
+      {
+        "code": "2615",
+        "name": "台风提示"
+      },
+      {
+        "code": "2616",
+        "name": "台风警报"
+      },
+      {
+        "code": "2617",
+        "name": "黄尘提示"
+      },
+      {
+        "code": "2618",
+        "name": "黄尘警报"
+      },
+      {
+        "code": "2619",
+        "name": "热浪提示"
+      },
+      {
+        "code": "2620",
+        "name": "热浪警报"
+      },
+      {
+        "code": "2641",
+        "name": "大雨"
+      },
+      {
+        "code": "2713",
+        "name": "牧羊人预警"
+      },
+      {
+        "code": "2722",
+        "name": "机场雷电威胁"
+      },
+      {
+        "code": "2723",
+        "name": "机场雷暴威胁"
+      },
+      {
+        "code": "2743",
+        "name": "火险气象"
+      },
+      {
+        "code": "2749",
+        "name": "洪水"
+      },
+      {
+        "code": "2751",
+        "name": "山洪暴发"
+      },
+      {
+        "code": "2752",
+        "name": "高水位"
+      },
+      {
+        "code": "2753",
+        "name": "特大潮汐"
+      },
+      {
+        "code": "2755",
+        "name": "风暴潮"
+      },
+      {
+        "code": "2756",
+        "name": "河流性洪水"
+      },
+      {
+        "code": "2791",
+        "name": "海洋预警"
+      },
+      {
+        "code": "2792",
+        "name": "海面结冰喷雾"
+      },
+      {
+        "code": "2793",
+        "name": "烈风"
+      },
+      {
+        "code": "2794",
+        "name": "飓风级大风"
+      },
+      {
+        "code": "2795",
+        "name": "冰山"
+      },
+      {
+        "code": "2796",
+        "name": "沿海大浪"
+      },
+      {
+        "code": "2797",
+        "name": "巨涌浪"
+      },
+      {
+        "code": "2801",
+        "name": "飑"
+      },
+      {
+        "code": "2802",
+        "name": "暴风级大风"
+      },
+      {
+        "code": "2803",
+        "name": "强风"
+      },
+      {
+        "code": "2804",
+        "name": "水龙卷"
+      },
+      {
+        "code": "2839",
+        "name": "风暴"
+      },
+      {
+        "code": "2840",
+        "name": "暴风雪"
+      },
+      {
+        "code": "2841",
+        "name": "沙尘暴"
+      },
+      {
+        "code": "2842",
+        "name": "冰雹"
+      },
+      {
+        "code": "2843",
+        "name": "强降雨"
+      },
+      {
+        "code": "2844",
+        "name": "降雪"
+      },
+      {
+        "code": "2845",
+        "name": "雷暴"
+      },
+      {
+        "code": "2846",
+        "name": "龙卷风"
+      },
+      {
+        "code": "2847",
+        "name": "热带气旋"
+      },
+      {
+        "code": "2848",
+        "name": "一般天气预警"
+      },
+      {
+        "code": "2849",
+        "name": "气温预警"
+      },
+      {
+        "code": "2850",
+        "name": "极端高温"
+      },
+      {
+        "code": "2851",
+        "name": "暴露风险"
+      },
+      {
+        "code": "2852",
+        "name": "霜冻"
+      },
+      {
+        "code": "2853",
+        "name": "风寒效应"
+      },
+      {
+        "code": "2873",
+        "name": "大风"
+      },
+      {
+        "code": "2874",
+        "name": "风突变"
+      },
+      {
+        "code": "3101",
+        "name": "大雨"
+      },
+      {
+        "code": "3102",
+        "name": "大风"
+      },
+      {
+        "code": "3103",
+        "name": "大雪"
+      },
+      {
+        "code": "3104",
+        "name": "大雾"
+      },
+      {
+        "code": "3105",
+        "name": "冻雨和结冰"
+      },
+      {
+        "code": "3106",
+        "name": "其他预警"
+      },
+      {
+        "code": "3107",
+        "name": "低温"
+      },
+      {
+        "code": "3131",
+        "name": "风"
+      },
+      {
+        "code": "3132",
+        "name": "雪 / 结冰"
+      },
+      {
+        "code": "3133",
+        "name": "霜冻"
+      },
+      {
+        "code": "3134",
+        "name": "雷暴"
+      },
+      {
+        "code": "3135",
+        "name": "雾"
+      },
+      {
+        "code": "3136",
+        "name": "高温"
+      },
+      {
+        "code": "3137",
+        "name": "低温"
+      },
+      {
+        "code": "3138",
+        "name": "沿海活动"
+      },
+      {
+        "code": "3139",
+        "name": "火灾"
+      },
+      {
+        "code": "3140",
+        "name": "雪崩"
+      },
+      {
+        "code": "3141",
+        "name": "雨"
+      },
+      {
+        "code": "3142",
+        "name": "洪水"
+      },
+      {
+        "code": "3143",
+        "name": "低水位"
+      },
+      {
+        "code": "3144",
+        "name": "泥石流"
+      },
+      {
+        "code": "3145",
+        "name": "沙尘暴"
+      },
+      {
+        "code": "3146",
+        "name": "冻雨和结冰"
+      },
+      {
+        "code": "3147",
+        "name": "其他危险"
+      },
+      {
+        "code": "3148",
+        "name": "洪水"
+      },
+      {
+        "code": "9999",
+        "name": "其他预警"
+      }
+    ]
+  },
+  "nws": {
+    "source": "https://api.weather.gov/alerts/types",
+    "retrievedAt": "2026-09-24",
+    "events": [
+      "911 Telephone Outage",
+      "Administrative Message",
+      "Air Quality Alert",
+      "Air Stagnation Advisory",
+      "Ashfall Advisory",
+      "Ashfall Warning",
+      "Avalanche Advisory",
+      "Avalanche Warning",
+      "Avalanche Watch",
+      "Beach Hazards Statement",
+      "Blizzard Warning",
+      "Blowing Dust Advisory",
+      "Blowing Dust Warning",
+      "Blue Alert",
+      "Brisk Wind Advisory",
+      "Child Abduction Emergency",
+      "Civil Danger Warning",
+      "Civil Emergency Message",
+      "Coastal Flood Advisory",
+      "Coastal Flood Statement",
+      "Coastal Flood Warning",
+      "Coastal Flood Watch",
+      "Cold Weather Advisory",
+      "Dense Fog Advisory",
+      "Dense Smoke Advisory",
+      "Dust Advisory",
+      "Dust Storm Warning",
+      "Earthquake Warning",
+      "Evacuation Immediate",
+      "Extreme Heat Warning",
+      "Extreme Heat Watch",
+      "Extreme Cold Warning",
+      "Extreme Cold Watch",
+      "Extreme Fire Danger",
+      "Extreme Wind Warning",
+      "Fire Warning",
+      "Fire Weather Watch",
+      "Flash Flood Statement",
+      "Flash Flood Warning",
+      "Flash Flood Watch",
+      "Flood Advisory",
+      "Flood Statement",
+      "Flood Warning",
+      "Flood Watch",
+      "Freeze Warning",
+      "Freeze Watch",
+      "Freezing Fog Advisory",
+      "Freezing Spray Advisory",
+      "Frost Advisory",
+      "Gale Warning",
+      "Gale Watch",
+      "Hazardous Materials Warning",
+      "Hazardous Seas Warning",
+      "Hazardous Seas Watch",
+      "Hazardous Weather Outlook",
+      "Heat Advisory",
+      "Heavy Freezing Spray Warning",
+      "Heavy Freezing Spray Watch",
+      "High Surf Advisory",
+      "High Surf Warning",
+      "High Wind Warning",
+      "High Wind Watch",
+      "Hurricane Force Wind Warning",
+      "Hurricane Force Wind Watch",
+      "Hurricane Warning",
+      "Hurricane Watch",
+      "Hydrologic Outlook",
+      "Ice Storm Warning",
+      "Lake Effect Snow Warning",
+      "Lake Wind Advisory",
+      "Lakeshore Flood Advisory",
+      "Lakeshore Flood Statement",
+      "Lakeshore Flood Warning",
+      "Lakeshore Flood Watch",
+      "Law Enforcement Warning",
+      "Local Area Emergency",
+      "Low Water Advisory",
+      "Marine Weather Statement",
+      "Nuclear Power Plant Warning",
+      "Radiological Hazard Warning",
+      "Red Flag Warning",
+      "Rip Current Statement",
+      "Severe Thunderstorm Warning",
+      "Severe Thunderstorm Watch",
+      "Severe Weather Statement",
+      "Shelter In Place Warning",
+      "Short Term Forecast",
+      "Small Craft Advisory",
+      "Snow Squall Warning",
+      "Special Marine Warning",
+      "Special Weather Statement",
+      "Storm Surge Warning",
+      "Storm Surge Watch",
+      "Storm Warning",
+      "Storm Watch",
+      "Test",
+      "Tornado Warning",
+      "Tornado Watch",
+      "Tropical Cyclone Local Statement",
+      "Tropical Storm Warning",
+      "Tropical Storm Watch",
+      "Tsunami Advisory",
+      "Tsunami Warning",
+      "Tsunami Watch",
+      "Typhoon Warning",
+      "Typhoon Watch",
+      "Volcano Warning",
+      "Wind Advisory",
+      "Winter Storm Warning",
+      "Winter Storm Watch",
+      "Winter Weather Advisory"
+    ]
+  },
+  "kma": {
+    "source": "https://www.weather.go.kr/w/weather/warning/status.do",
+    "note": "기상특보 종류; the Host keeps the table cell text, with or without 주의보/경보",
+    "events": ["강풍", "풍랑", "호우", "대설", "건조", "폭풍해일", "한파", "태풍", "황사", "폭염", "지진해일", "안개"]
+  },
+  "meteoalarm": {
+    "source": "https://meteoalarm.org awareness types",
+    "events": [
+      "Wind",
+      "Snow-ice",
+      "Thunderstorm",
+      "Fog",
+      "High-temperature",
+      "Low-temperature",
+      "Coastal event",
+      "Forest fire",
+      "Avalanches",
+      "Rain",
+      "Flooding",
+      "Rain-flood"
+    ]
+  },
+  "msc": {
+    "source": "ECCC public weather alert names (alert_name_en)",
+    "events": [
+      "arctic outflow warning",
+      "blizzard warning",
+      "blowing snow advisory",
+      "dust storm warning",
+      "extreme cold warning",
+      "flash freeze warning",
+      "fog advisory",
+      "freezing drizzle advisory",
+      "freezing rain warning",
+      "frost advisory",
+      "heat warning",
+      "hurricane warning",
+      "les suetes wind warning",
+      "rainfall warning",
+      "severe thunderstorm warning",
+      "snow squall warning",
+      "snowfall warning",
+      "special air quality statement",
+      "storm surge warning",
+      "tornado warning",
+      "tropical storm warning",
+      "weather advisory",
+      "wind warning",
+      "winter storm warning",
+      "wreckhouse wind warning"
+    ]
+  },
+  "metMalaysia": {
+    "source": "MET Malaysia warning titles",
+    "events": [
+      "Continuous Rain Warning",
+      "Thunderstorms Warning",
+      "Strong Wind and Rough Sea Warning",
+      "Tropical Cyclone Warning",
+      "Heavy rain",
+      "Thunderstorm"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+[Unit]
+Description=Persistent operator browser
+After=network-online.target
+
+[Service]
+Type=simple
+User=@LOGIN_USER@
+WorkingDirectory=@LOGIN_HOME@
+Environment=HOME=@LOGIN_HOME@
+Environment=LANG=C.UTF-8
+Environment=PATH=@LOGIN_HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+UnsetEnvironment=HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+RuntimeDirectory=pinejay-browser
+RuntimeDirectoryMode=0700
+UMask=0077
+BindReadOnlyPaths=@CODE_ROOT@/dist:/opt/pinejay-browser-code/dist @CODE_ROOT@/node_modules:/opt/pinejay-browser-code/node_modules
+ExecStart=@NODE@ /opt/pinejay-browser-code/dist/server-login/worker.js /run/pinejay-browser browser @HOST_USER@
+MemoryMax=2G
+CPUQuota=100%
+TasksMax=256
+RuntimeMaxSec=infinity
+TimeoutStopSec=10
+KillMode=mixed
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=@LOGIN_HOME@ /run/pinejay-browser
+StandardOutput=null
+StandardError=null

@@ -1,0 +1,36 @@
+# No `overrides` block. The google-auth-library and gaxios overrides existed only
+# because googleapis-common@8 pinned both exactly. @googleapis/gmail 21 moved to
+# googleapis-common@9, which declares caret ranges (`gaxios: ^7.3.0`,
+# `google-auth-library: ^11.0.0`), so the tree resolves one copy of each on its
+# own. Before re-adding an override, confirm with
+# `pnpm why gaxios google-auth-library` that two copies have come back.
+
+# typescript-eslint declares `typescript: <6.1.0`, but the project compiler is 7.
+# See the typescript-eslint-compiler alias in package.json for the full story.
+peerDependencyRules:
+  allowedVersions:
+    typescript: '7.0.2'
+
+# Postinstall-script allowlist. pnpm 12 replaced the old `onlyBuiltDependencies`
+# list with this map, and no longer honors the list, so every package that
+# legitimately needs a build must be named here explicitly. The former list also
+# carried `protobufjs` and `sharp`, which are no longer anywhere in the tree;
+# they are dropped rather than migrated.
+#
+# `@jackwener/opencli` is deliberately false: it was absent from the old
+# allowlist, so its install script has never run here, and a dependency upgrade
+# is the wrong moment to start granting a package new execution rights.
+allowBuilds:
+  '@jackwener/opencli': false
+  better-sqlite3: true
+  esbuild: true
+
+# Supply-chain hold: refuse any dependency version published less than 3 days
+# ago, so a compromised release has time to be pulled before we resolve it.
+#
+# This MUST stay a top-level key. It was previously nested under a `pnpm:`
+# block, which pnpm never read: `pnpm config get minimumReleaseAge` returned
+# `undefined` under both pnpm 10.33 and pnpm 12, so the hold was inert from the
+# day it was written. pnpm 12 is what surfaced it, by warning that the `pnpm`
+# key is unrecognized instead of ignoring it in silence.
+minimumReleaseAge: 4320

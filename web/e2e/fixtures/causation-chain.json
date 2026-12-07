@@ -1,0 +1,68 @@
+{
+  "name": "causation-chain",
+  "description": "4 events forming two causation chains on feed_intel. container.spawn-failed does not exist in ALL_KINDS; substituted with container.exited (code 1, durationMs ≤ 2 s) to represent a container that exited immediately after spawn — semantically equivalent for chain-tracing tests. chain A: container.exited (cause_a) → delivery.permanent-cancelled (cause_a). chain B: container.exited (cause_b) standalone. chain C: observability.event-write-failed on hermes (no causation).",
+  "events": [
+    {
+      "kind": "container.exited",
+      "severity": "error",
+      "occurredAt": "2026-05-17T12:00:01Z",
+      "sessionId": "sess_feed_chain_a",
+      "agentGroupId": "feed_intel",
+      "causationId": "cause_a",
+      "summary": "feed_intel container exited immediately after spawn (spawn-failed substitute)",
+      "detail": {
+        "incarnationId": "inc_chain_a",
+        "code": 1,
+        "signal": null,
+        "durationMs": 1200,
+        "imageTag": "nanoclaw-agent:feed_intel",
+        "throwSite": "container-runner.ts:301",
+        "exitCode": 1
+      }
+    },
+    {
+      "kind": "container.exited",
+      "severity": "error",
+      "occurredAt": "2026-05-17T12:00:02Z",
+      "sessionId": "sess_feed_chain_b",
+      "agentGroupId": "feed_intel",
+      "causationId": "cause_b",
+      "summary": "feed_intel container exited immediately after spawn (spawn-failed substitute)",
+      "detail": {
+        "incarnationId": "inc_chain_b",
+        "code": 1,
+        "signal": null,
+        "durationMs": 800,
+        "imageTag": "nanoclaw-agent:feed_intel",
+        "throwSite": "container-runner.ts:301",
+        "exitCode": 1
+      }
+    },
+    {
+      "kind": "delivery.permanent-cancelled",
+      "severity": "error",
+      "occurredAt": "2026-05-17T12:00:10Z",
+      "sessionId": "sess_feed_chain_a",
+      "agentGroupId": "feed_intel",
+      "causationId": "cause_a",
+      "summary": "feed_intel msg_chain_001 permanently cancelled (chained to container exit cause_a)",
+      "detail": {
+        "messageId": "msg_chain_001",
+        "reason": "container-exited-before-ack",
+        "errorClass": "ContainerExitError",
+        "throwSite": "delivery.ts:142"
+      }
+    },
+    {
+      "kind": "observability.event-write-failed",
+      "severity": "warn",
+      "occurredAt": "2026-05-17T12:01:00Z",
+      "agentGroupId": "hermes",
+      "summary": "hermes event-write-failed: DB locked during high load",
+      "detail": {
+        "originalKind": "delivery.retry-scheduled",
+        "error": "SQLITE_BUSY: database is locked"
+      }
+    }
+  ]
+}

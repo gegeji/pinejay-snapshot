@@ -1,0 +1,100 @@
+<!--
+  Reference implementation: a STATEFUL interactive widget — y = x² plotted over an x-range the
+  user (slider) or the agent (update_widget_state) can change. State = {xRange}.
+  Wiring contract:
+    - window.nanoclawSetState(state, 'user')  — report a user-driven change (persisted)
+    - document 'nanoclaw:state' event         — host pushed new state (hydrate / agent re-drive)
+  The widget only projects state → DOM; it never fetches, never calls an agent tool.
+-->
+<div class="fnplot" style="font-family:var(--font-sans);color:var(--foreground)">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px">
+    <div style="font-size:20px;font-weight:600">y = x<sup>2</sup></div>
+    <div id="fp-domain" style="font-size:13px;color:var(--muted-foreground)">x ∈ [−10, 10]</div>
+  </div>
+  <svg id="fp-svg" width="100%" viewBox="0 0 900 420" role="img" aria-label="Plot of y equals x squared"></svg>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+    <label for="fp-range" style="font-size:13px;color:var(--muted-foreground);white-space:nowrap">x-range ±<span id="fp-rval" style="font-weight:600;color:var(--foreground)">10</span></label>
+    <input id="fp-range" type="range" min="2" max="50" step="1" value="10"
+           style="flex:1;accent-color:var(--primary)">
+  </div>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('fp-svg');
+  var slider = document.getElementById('fp-range');
+  var rval = document.getElementById('fp-rval');
+  var domainLabel = document.getElementById('fp-domain');
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  // plot area inside the 900x420 viewBox
+  var PAD_L = 56, PAD_R = 24, PAD_T = 20, PAD_B = 44;
+  var W = 900, H = 420, PW = W - PAD_L - PAD_R, PH = H - PAD_T - PAD_B;
+
+  function el(name, attrs, text) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function niceStep(range, target) {
+    var raw = range / target, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var norm = raw / mag;
+    var step = norm >= 5 ? 5 : norm >= 2 ? 2 : 1;
+    return step * mag;
+  }
+
+  function plot(R) {
+    R = Math.max(2, Math.min(50, R | 0));
+    var ymax = R * R;                          // y = x^2 peaks at R^2
+    var sx = function (x) { return PAD_L + (x + R) / (2 * R) * PW; };
+    var sy = function (y) { return PAD_T + (1 - y / ymax) * PH; };
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    // grid + axis ticks
+    var xstep = niceStep(2 * R, 8);
+    for (var gx = Math.ceil(-R / xstep) * xstep; gx <= R + 1e-9; gx += xstep) {
+      var X = sx(gx);
+      svg.appendChild(el('line', { x1: X, y1: PAD_T, x2: X, y2: PAD_T + PH, stroke: 'var(--border)', 'stroke-width': gx === 0 ? 1.5 : 0.5 }));
+      svg.appendChild(el('text', { x: X, y: H - PAD_B + 18, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted-foreground)' }, String(Math.round(gx))));
+    }
+    var ystep = niceStep(ymax, 5);
+    for (var gy = 0; gy <= ymax + 1e-9; gy += ystep) {
+      var Y = sy(gy);
+      svg.appendChild(el('line', { x1: PAD_L, y1: Y, x2: PAD_L + PW, y2: Y, stroke: 'var(--border)', 'stroke-width': 0.5 }));
+      svg.appendChild(el('text', { x: PAD_L - 8, y: Y + 3, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted-foreground)' }, String(Math.round(gy))));
+    }
+
+    // y = x^2 curve
+    var d = '', N = 240;
+    for (var i = 0; i <= N; i++) {
+      var x = -R + (2 * R) * i / N;
+      d += (i ? 'L' : 'M') + sx(x).toFixed(2) + ' ' + sy(x * x).toFixed(2) + ' ';
+    }
+    svg.appendChild(el('path', { d: d, fill: 'none', stroke: 'var(--primary)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    // vertex marker
+    svg.appendChild(el('circle', { cx: sx(0), cy: sy(0), r: 3.5, fill: 'var(--primary)' }));
+
+    rval.textContent = String(R);
+    domainLabel.textContent = 'x ∈ [−' + R + ', ' + R + ']   ·   y ∈ [0, ' + ymax + ']';
+  }
+
+  function currentR() { return +slider.value; }
+
+  // User drives the slider → re-project + report the change up for persistence.
+  slider.addEventListener('input', function () {
+    var R = currentR();
+    plot(R);
+    if (window.nanoclawSetState) window.nanoclawSetState({ xRange: R }, 'user');
+  });
+
+  // Host pushed state (hydrate on load, or agent update_widget_state re-drive).
+  document.addEventListener('nanoclaw:state', function (e) {
+    var s = e.detail || {};
+    if (s && typeof s.xRange === 'number') {
+      slider.value = String(Math.max(2, Math.min(50, s.xRange | 0)));
+      plot(currentR());
+    }
+  });
+
+  plot(currentR()); // initial render with the default range
+})();
+</script>

@@ -1,0 +1,31 @@
+[Unit]
+Description=On-demand web terminal
+After=network-online.target
+
+[Service]
+Type=simple
+User=@TERMINAL_USER@
+WorkingDirectory=@TERMINAL_HOME@
+Environment=HOME=@TERMINAL_HOME@
+Environment=LANG=C.UTF-8
+Environment=PATH=@TERMINAL_HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+RuntimeDirectory=pinejay-terminal
+RuntimeDirectoryMode=0700
+UMask=0077
+BindReadOnlyPaths=@CODE_ROOT@/dist:/opt/pinejay-terminal-code/dist @CODE_ROOT@/node_modules:/opt/pinejay-terminal-code/node_modules
+ExecStart=@NODE@ /opt/pinejay-terminal-code/dist/server-login/terminal-worker.js /run/pinejay-terminal @HOST_USER@
+MemoryMax=16G
+MemoryHigh=12G
+OOMPolicy=continue
+OOMScoreAdjust=-900
+CPUQuota=100%
+TasksMax=256
+RuntimeMaxSec=infinity
+TimeoutStopSec=8
+KillMode=control-group
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=@TERMINAL_HOME@ /run/pinejay-terminal
+StandardOutput=null
+StandardError=null

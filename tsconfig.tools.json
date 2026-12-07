@@ -1,0 +1,30 @@
+{
+  // Typecheck-only project for the two trees the build tsconfig cannot cover.
+  //
+  // tsconfig.json drives the host BUILD: its rootDir is ./src so that tsc emits
+  // dist/index.ts -> dist/index.js, which is the path launchd loads. Adding
+  // setup/ and scripts/ there would move rootDir up to the repo root and shift
+  // every emitted path, so those trees were simply left out — and with no other
+  // project covering them they went unchecked entirely. The 2026-07 code review
+  // found 42 type errors hiding there, including two dead imports of symbols
+  // that had been deleted from src/ (setup/migrate/seed-v2.ts:42,
+  // scripts/init-cli-agent.ts:20).
+  //
+  // This project emits nothing, so it can span the whole repo root safely. The
+  // add-wechat wiring script imports the logical-channel switch from src/, so
+  // both skill copies are checked here to catch a renamed export.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false
+  },
+  "include": [
+    "setup/**/*",
+    "scripts/**/*",
+    ".claude/skills/add-wechat/scripts/**/*",
+    ".agents/skills/add-wechat/scripts/**/*"
+  ]
+}

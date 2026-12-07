@@ -1,0 +1,18 @@
+{
+  // Lives inside src/ because only src/ is mounted into the container (at
+  // /app/src); Bun reads the nearest tsconfig.json above the importing file.
+  // "@shared/*" resolves to /app/shared in the container and to
+  // src/shared/contracts/shared in a checkout; each layout lacks the other candidate.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["bun"],
+    "paths": {
+      "@shared/*": ["../shared/*", "../../../src/shared/contracts/shared/*"]
+    }
+  }
+}

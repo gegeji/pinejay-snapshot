@@ -1,0 +1,24 @@
+# HTTPS gateway for the development work-item authority.
+# Install: copy to /etc/systemd/system/, adjust paths if the install differs,
+# then `systemctl daemon-reload && systemctl enable --now nanoclaw-work-authority`.
+# The RPC runs from WorkingDirectory's source on each request, so fast-forwarding
+# the checkout needs no restart; changes to the gateway script itself do.
+[Unit]
+Description=NanoClaw development authority HTTPS gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nanoclaw
+Environment=HOME=/data/nanoclaw
+Environment=NANOCLAW_WORK_AUTHORITY_PORT=3012
+WorkingDirectory=/data/nanoclaw/code
+ExecStart=/usr/local/bin/node --import tsx scripts/work-authority-gateway.ts
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

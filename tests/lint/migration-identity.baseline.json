@@ -1,0 +1,1016 @@
+{
+  "src/extensions/feeds/migrations/001-initial.ts": [
+    [
+      1,
+      "initial-feed-schema"
+    ]
+  ],
+  "src/extensions/feeds/migrations/002-operation-ids.ts": [
+    [
+      2,
+      "delivery-operation-ids"
+    ]
+  ],
+  "src/extensions/feeds/migrations/003-x-home-source-kind.ts": [
+    [
+      3,
+      "x-home-source-kind"
+    ]
+  ],
+  "src/extensions/feeds/migrations/004-email-items.ts": [
+    [
+      4,
+      "email-items"
+    ]
+  ],
+  "src/extensions/feeds/migrations/005-email-indexes.ts": [
+    [
+      5,
+      "email-indexes"
+    ]
+  ],
+  "src/extensions/feeds/migrations/006-feed-briefings-reason.ts": [
+    [
+      6,
+      "feed-briefings-reason"
+    ]
+  ],
+  "src/extensions/feeds/migrations/007-feedback-table.ts": [
+    [
+      7,
+      "feedback-table"
+    ]
+  ],
+  "src/extensions/feeds/migrations/008-feedback-unique-index.ts": [
+    [
+      8,
+      "feedback-unique-index"
+    ]
+  ],
+  "src/extensions/feeds/migrations/009-source-min-interval.ts": [
+    [
+      9,
+      "source-min-interval"
+    ]
+  ],
+  "src/extensions/feeds/migrations/010-source-min-interval-backfill.ts": [
+    [
+      10,
+      "source-min-interval-backfill"
+    ]
+  ],
+  "src/extensions/feeds/migrations/011-email-digest-readers.ts": [
+    [
+      11,
+      "email-digest-readers"
+    ]
+  ],
+  "src/extensions/feeds/migrations/012-telegraph.ts": [
+    [
+      12,
+      "telegraph"
+    ]
+  ],
+  "src/extensions/feeds/migrations/013-external-json-source-kind.ts": [
+    [
+      13,
+      "external-json-source-kind"
+    ]
+  ],
+  "src/extensions/feeds/migrations/014-reading-documents.ts": [
+    [
+      14,
+      "reading-documents"
+    ]
+  ],
+  "src/extensions/feeds/migrations/015-source-curation.ts": [
+    [
+      15,
+      "source-curation"
+    ]
+  ],
+  "src/extensions/feeds/migrations/016-reading-preferences.ts": [
+    [
+      16,
+      "reading-preferences"
+    ]
+  ],
+  "src/extensions/feeds/migrations/017-email-urgent-coverage.ts": [
+    [
+      17,
+      "email-urgent-coverage"
+    ]
+  ],
+  "src/extensions/feeds/migrations/018-email-disposition.ts": [
+    [
+      18,
+      "email-disposition"
+    ]
+  ],
+  "src/extensions/feeds/migrations/019-email-message-key.ts": [
+    [
+      19,
+      "email-message-key"
+    ]
+  ],
+  "src/extensions/feeds/migrations/020-email-digest-windows.ts": [
+    [
+      20,
+      "email-digest-windows"
+    ]
+  ],
+  "src/extensions/feeds/migrations/021-email-gate.ts": [
+    [
+      21,
+      "email-gate"
+    ]
+  ],
+  "src/extensions/feeds/migrations/022-email-provider-ids.ts": [
+    [
+      22,
+      "email-provider-ids"
+    ]
+  ],
+  "src/extensions/feeds/migrations/023-email-received-index.ts": [
+    [
+      23,
+      "email-received-index"
+    ]
+  ],
+  "src/extensions/hermes/migrations/121-hermes-review-items.ts": [
+    [
+      121,
+      "hermes-review-items"
+    ]
+  ],
+  "src/extensions/hermes/migrations/125-hermes-review-trail.ts": [
+    [
+      125,
+      "hermes-review-trail"
+    ]
+  ],
+  "src/extensions/retrospective/migrations/117-review-suggestions.ts": [
+    [
+      117,
+      "review-suggestions"
+    ]
+  ],
+  "src/extensions/retrospective/migrations/118-review-run-report.ts": [
+    [
+      118,
+      "review-run-report"
+    ]
+  ],
+  "src/extensions/retrospective/migrations/119-drop-retired-review-switches.ts": [
+    [
+      119,
+      "drop-retired-review-switches"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/099-weather-alert-monitor.ts": [
+    [
+      99,
+      "host-weather-alert-monitor"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/100-weather-alert-location-providers.ts": [
+    [
+      100,
+      "weather-alert-location-providers"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/101-weather-alert-provider-config.ts": [
+    [
+      101,
+      "weather-alert-provider-config"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/102-weather-alert-shared-source-locations.ts": [
+    [
+      102,
+      "weather-alert-shared-source-locations"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/103-weather-alert-risk-liveness.ts": [
+    [
+      103,
+      "weather-alert-risk-liveness"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/108-weather-source-health-budget.ts": [
+    [
+      108,
+      "weather-source-health-budget"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/115-weather-alert-records.ts": [
+    [
+      115,
+      "weather-alert-records"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/133-weather-rain-notices.ts": [
+    [
+      133,
+      "weather-rain-notices"
+    ]
+  ],
+  "src/extensions/weather-alerts/migrations/134-weather-digest-days.ts": [
+    [
+      134,
+      "weather-digest-days"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/031-widgets.ts": [
+    [
+      31,
+      "widgets"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/034-widget-png-cache.ts": [
+    [
+      34,
+      "widget-png-cache"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/056-widget-soft-delete.ts": [
+    [
+      56,
+      "widget-soft-delete"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/064-widget-marker-verifications.ts": [
+    [
+      64,
+      "widget-marker-verifications"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/065-widget-visual-reviews.ts": [
+    [
+      65,
+      "widget-visual-reviews"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/066-widget-route-verifications.ts": [
+    [
+      66,
+      "widget-route-verifications"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/067-widget-map-review-views.ts": [
+    [
+      67,
+      "widget-map-review-views"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/069-widget-style-review-verdicts.ts": [
+    [
+      69,
+      "widget-style-review-verdicts"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/109-widget-png-file-cache.ts": [
+    [
+      109,
+      "widget-png-file-cache"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/110-widget-publications.ts": [
+    [
+      110,
+      "widget-publications"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/111-widget-origin.ts": [
+    [
+      111,
+      "widget-origin"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/112-widget-prompt-requests.ts": [
+    [
+      112,
+      "widget-prompt-requests"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/113-widget-artifact-kind.ts": [
+    [
+      113,
+      "widget-artifact-kind"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/114-widget-html-updated-at.ts": [
+    [
+      114,
+      "widget-html-updated-at"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/120-widget-visual-directions.ts": [
+    [
+      120,
+      "widget-visual-directions"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/126-widget-copy-review-verdicts.ts": [
+    [
+      126,
+      "widget-copy-review-verdicts"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/127-widget-review-trail.ts": [
+    [
+      127,
+      "widget-review-trail"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/128-widget-direction-draws.ts": [
+    [
+      128,
+      "widget-direction-draws"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/135-widget-review-models.ts": [
+    [
+      135,
+      "widget-review-models"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/136-widget-style-sets.ts": [
+    [
+      136,
+      "widget-style-sets"
+    ]
+  ],
+  "src/extensions/widget-renderer/migrations/142-widget-replacements.ts": [
+    [
+      142,
+      "widget-replacements"
+    ]
+  ],
+  "src/extensions/word-daily/migrations/116-word-daily-pushes.ts": [
+    [
+      116,
+      "word-daily-pushes"
+    ]
+  ],
+  "src/extensions/word-daily/migrations/141-wordbank-backfill.ts": [
+    [
+      141,
+      "wordbank-backfill"
+    ]
+  ],
+  "src/shared/db/migrations/001-initial.ts": [
+    [
+      1,
+      "initial-v2-schema"
+    ]
+  ],
+  "src/shared/db/migrations/002-chat-sdk-state.ts": [
+    [
+      2,
+      "chat-sdk-state"
+    ]
+  ],
+  "src/shared/db/migrations/008-dropped-messages.ts": [
+    [
+      8,
+      "dropped-messages"
+    ]
+  ],
+  "src/shared/db/migrations/009-drop-pending-credentials.ts": [
+    [
+      9,
+      "drop-pending-credentials"
+    ]
+  ],
+  "src/shared/db/migrations/010-engage-modes.ts": [
+    [
+      10,
+      "engage-modes"
+    ]
+  ],
+  "src/shared/db/migrations/011-pending-sender-approvals.ts": [
+    [
+      11,
+      "pending-sender-approvals"
+    ]
+  ],
+  "src/shared/db/migrations/012-channel-registration.ts": [
+    [
+      12,
+      "channel-registration"
+    ]
+  ],
+  "src/shared/db/migrations/013-drop-onecli-approvals.ts": [
+    [
+      13,
+      "drop-onecli-approvals"
+    ]
+  ],
+  "src/shared/db/migrations/014-logical-channels.ts": [
+    [
+      14,
+      "logical-channels"
+    ]
+  ],
+  "src/shared/db/migrations/015-pending-logical-channel-bindings.ts": [
+    [
+      15,
+      "pending-logical-channel-bindings"
+    ]
+  ],
+  "src/shared/db/migrations/016-pending-logical-channel-options.ts": [
+    [
+      16,
+      "pending-logical-channel-options"
+    ]
+  ],
+  "src/shared/db/migrations/017-api-outlets.ts": [
+    [
+      17,
+      "api-outlets"
+    ]
+  ],
+  "src/shared/db/migrations/018-message-cache.ts": [
+    [
+      18,
+      "message-cache"
+    ]
+  ],
+  "src/shared/db/migrations/019-review-fork.ts": [
+    [
+      19,
+      "review-fork"
+    ]
+  ],
+  "src/shared/db/migrations/020-audit-events.ts": [
+    [
+      20,
+      "audit-events"
+    ]
+  ],
+  "src/shared/db/migrations/021-audit-events-enum-checks.ts": [
+    [
+      21,
+      "audit-events-enum-checks"
+    ]
+  ],
+  "src/shared/db/migrations/022-codex-outlet.ts": [
+    [
+      22,
+      "codex-outlet"
+    ]
+  ],
+  "src/shared/db/migrations/023-browser-gateway-foreground-grants.ts": [
+    [
+      23,
+      "browser-gateway-foreground-grants"
+    ]
+  ],
+  "src/shared/db/migrations/024-applied-feedback-operations.ts": [
+    [
+      24,
+      "applied-feedback-operations"
+    ]
+  ],
+  "src/shared/db/migrations/025-sessions-unique-active.ts": [
+    [
+      25,
+      "sessions-unique-active"
+    ]
+  ],
+  "src/shared/db/migrations/026-sessions-unique-logical-active.ts": [
+    [
+      26,
+      "sessions-unique-logical-active"
+    ]
+  ],
+  "src/shared/db/migrations/027-runtime-events.ts": [
+    [
+      27,
+      "runtime-events"
+    ]
+  ],
+  "src/shared/db/migrations/028-skill-manage.ts": [
+    [
+      28,
+      "skill-manage"
+    ]
+  ],
+  "src/shared/db/migrations/029-runtime-event-acks.ts": [
+    [
+      29,
+      "runtime-event-acks"
+    ]
+  ],
+  "src/shared/db/migrations/030-zenmux-vertex-outlet.ts": [
+    [
+      30,
+      "zenmux-vertex-outlet"
+    ]
+  ],
+  "src/shared/db/migrations/032-codex-zenmux-outlet.ts": [
+    [
+      32,
+      "codex-zenmux-outlet"
+    ]
+  ],
+  "src/shared/db/migrations/033-codex-cpa-outlet.ts": [
+    [
+      33,
+      "codex-cpa-outlet"
+    ]
+  ],
+  "src/shared/db/migrations/035-chronicle-web-conversations.ts": [
+    [
+      35,
+      "chronicle-web-conversations"
+    ]
+  ],
+  "src/shared/db/migrations/036-kanban.ts": [
+    [
+      36,
+      "kanban"
+    ]
+  ],
+  "src/shared/db/migrations/037-inbound-journal.ts": [
+    [
+      37,
+      "inbound-journal"
+    ]
+  ],
+  "src/shared/db/migrations/038-approval-render-metadata.ts": [
+    [
+      38,
+      "approval-render-metadata"
+    ]
+  ],
+  "src/shared/db/migrations/039-container-configs.ts": [
+    [
+      39,
+      "container-configs"
+    ]
+  ],
+  "src/shared/db/migrations/040-cli-scope.ts": [
+    [
+      40,
+      "cli-scope"
+    ]
+  ],
+  "src/shared/db/migrations/041-nmem-export-cursor.ts": [
+    [
+      41,
+      "nmem-export-cursor"
+    ]
+  ],
+  "src/shared/db/migrations/042-nmem-scope-settings.ts": [
+    [
+      42,
+      "nmem-scope-settings"
+    ]
+  ],
+  "src/shared/db/migrations/043-container-configs-auth-mode.ts": [
+    [
+      43,
+      "container-configs-auth-mode"
+    ]
+  ],
+  "src/shared/db/migrations/044-agently-mail-enabled.ts": [
+    [
+      44,
+      "agently-mail-enabled"
+    ]
+  ],
+  "src/shared/db/migrations/045-nmem-export-cursor-epoch.ts": [
+    [
+      45,
+      "nmem-export-cursor-epoch"
+    ]
+  ],
+  "src/shared/db/migrations/046-telegram-topic-titles.ts": [
+    [
+      46,
+      "telegram-topic-titles"
+    ]
+  ],
+  "src/shared/db/migrations/047-outlet-credential-pool.ts": [
+    [
+      47,
+      "outlet-credential-pool"
+    ]
+  ],
+  "src/shared/db/migrations/048-dead-delivery-targets.ts": [
+    [
+      48,
+      "dead-delivery-targets"
+    ]
+  ],
+  "src/shared/db/migrations/049-review-write-approval.ts": [
+    [
+      49,
+      "review-write-approval"
+    ]
+  ],
+  "src/shared/db/migrations/050-nmem-write-mode.ts": [
+    [
+      50,
+      "nmem-write-mode"
+    ]
+  ],
+  "src/shared/db/migrations/051-usage-turns.ts": [
+    [
+      51,
+      "usage-turns"
+    ]
+  ],
+  "src/shared/db/migrations/052-voice-transcription.ts": [
+    [
+      52,
+      "voice-transcription"
+    ]
+  ],
+  "src/shared/db/migrations/053-kanban-board-pause.ts": [
+    [
+      53,
+      "kanban-board-pause"
+    ]
+  ],
+  "src/shared/db/migrations/054-spawn-pause-state.ts": [
+    [
+      54,
+      "spawn-pause-state"
+    ]
+  ],
+  "src/shared/db/migrations/055-voice-echo-default-on.ts": [
+    [
+      55,
+      "voice-echo-default-on"
+    ]
+  ],
+  "src/shared/db/migrations/057-eudic-wordbook.ts": [
+    [
+      57,
+      "eudic-wordbook"
+    ]
+  ],
+  "src/shared/db/migrations/058-nmem-capability-mode.ts": [
+    [
+      58,
+      "nmem-capability-mode"
+    ]
+  ],
+  "src/shared/db/migrations/059-nmem-audit-reports.ts": [
+    [
+      59,
+      "nmem-audit-reports"
+    ]
+  ],
+  "src/shared/db/migrations/060-nmem-audit-submissions.ts": [
+    [
+      60,
+      "nmem-audit-submissions"
+    ]
+  ],
+  "src/shared/db/migrations/061-nmem-governance-cases.ts": [
+    [
+      61,
+      "nmem-governance-cases"
+    ]
+  ],
+  "src/shared/db/migrations/062-nmem-governance-review-versions.ts": [
+    [
+      62,
+      "nmem-governance-review-versions"
+    ]
+  ],
+  "src/shared/db/migrations/063-nmem-governance-execution-receipts.ts": [
+    [
+      63,
+      "063-nmem-governance-execution-receipts"
+    ]
+  ],
+  "src/shared/db/migrations/068-usage-cache-breakdown.ts": [
+    [
+      68,
+      "usage-cache-breakdown"
+    ]
+  ],
+  "src/shared/db/migrations/070-dynamic-learning-runtime.ts": [
+    [
+      70,
+      "dynamic-learning-runtime"
+    ]
+  ],
+  "src/shared/db/migrations/071-goal-directed-learning-state.ts": [
+    [
+      71,
+      "goal-directed-learning-state"
+    ]
+  ],
+  "src/shared/db/migrations/072-learning-handoff-controls.ts": [
+    [
+      72,
+      "learning-handoff-controls"
+    ]
+  ],
+  "src/shared/db/migrations/073-learning-course-lifecycle.ts": [
+    [
+      73,
+      "learning-course-lifecycle"
+    ]
+  ],
+  "src/shared/db/migrations/074-session-index-and-message-cache-index.ts": [
+    [
+      74,
+      "session-index-and-message-cache-index"
+    ]
+  ],
+  "src/shared/db/migrations/075-drop-unused-message-cache-index.ts": [
+    [
+      75,
+      "drop-unused-message-cache-index"
+    ]
+  ],
+  "src/shared/db/migrations/076-learning-delivery-ledger.ts": [
+    [
+      76,
+      "learning-delivery-ledger"
+    ]
+  ],
+  "src/shared/db/migrations/077-learning-course-stages.ts": [
+    [
+      77,
+      "learning-course-stages"
+    ]
+  ],
+  "src/shared/db/migrations/078-agent-group-archived.ts": [
+    [
+      78,
+      "agent-group-archived"
+    ]
+  ],
+  "src/shared/db/migrations/079-issue-acks.ts": [
+    [
+      79,
+      "issue-acks"
+    ]
+  ],
+  "src/shared/db/migrations/080-nmem-export-dual-cursor.ts": [
+    [
+      80,
+      "nmem-export-dual-cursor"
+    ]
+  ],
+  "src/shared/db/migrations/081-usage-turn-models.ts": [
+    [
+      81,
+      "usage-turn-models"
+    ]
+  ],
+  "src/shared/db/migrations/082-provider-column-convergence.ts": [
+    [
+      82,
+      "provider-column-convergence"
+    ]
+  ],
+  "src/shared/db/migrations/083-container-configs-codex-model.ts": [
+    [
+      83,
+      "container-configs-codex-model"
+    ]
+  ],
+  "src/shared/db/migrations/084-telegram-pairings.ts": [
+    [
+      84,
+      "telegram-pairings"
+    ]
+  ],
+  "src/shared/db/migrations/085-group-config-revisions.ts": [
+    [
+      85,
+      "group-config-revisions"
+    ]
+  ],
+  "src/shared/db/migrations/086-installation-settings.ts": [
+    [
+      86,
+      "installation-settings"
+    ]
+  ],
+  "src/shared/db/migrations/087-installation-settings-category-modes.ts": [
+    [
+      87,
+      "installation-settings-category-modes"
+    ]
+  ],
+  "src/shared/db/migrations/088-mount-plan-cutover.ts": [
+    [
+      88,
+      "mount-plan-cutover"
+    ]
+  ],
+  "src/shared/db/migrations/089-storage-operation-leases.ts": [
+    [
+      89,
+      "storage-operation-leases"
+    ]
+  ],
+  "src/shared/db/migrations/090-approval-question-render-metadata.ts": [
+    [
+      90,
+      "approval-question-render-metadata"
+    ]
+  ],
+  "src/shared/db/migrations/091-review-content-watermark.ts": [
+    [
+      91,
+      "review-content-watermark"
+    ]
+  ],
+  "src/shared/db/migrations/092-review-notify-enabled.ts": [
+    [
+      92,
+      "review-notify-enabled"
+    ]
+  ],
+  "src/shared/db/migrations/093-review-notify-receipts.ts": [
+    [
+      93,
+      "review-notify-receipts"
+    ]
+  ],
+  "src/shared/db/migrations/094-review-probe-schedule-receipts.ts": [
+    [
+      94,
+      "review-probe-schedule-receipts"
+    ]
+  ],
+  "src/shared/db/migrations/095-review-runs.ts": [
+    [
+      95,
+      "review-runs"
+    ]
+  ],
+  "src/shared/db/migrations/096-review-watermarks.ts": [
+    [
+      96,
+      "review-watermarks"
+    ]
+  ],
+  "src/shared/db/migrations/097-claude-oauth-outlet.ts": [
+    [
+      97,
+      "claude-oauth-outlet"
+    ]
+  ],
+  "src/shared/db/migrations/098-explicit-runtime-routes.ts": [
+    [
+      98,
+      "explicit-runtime-routes"
+    ]
+  ],
+  "src/shared/db/migrations/104-review-snapshot-retry-state.ts": [
+    [
+      104,
+      "review-snapshot-retry-state"
+    ]
+  ],
+  "src/shared/db/migrations/105-container-config-mcp-tools.ts": [
+    [
+      105,
+      "container-config-mcp-tools"
+    ]
+  ],
+  "src/shared/db/migrations/106-review-hermes-guards.ts": [
+    [
+      106,
+      "review-hermes-guards"
+    ]
+  ],
+  "src/shared/db/migrations/107-dashboard-passkeys.ts": [
+    [
+      107,
+      "dashboard-passkeys"
+    ]
+  ],
+  "src/shared/db/migrations/108-nmem-governance-messages.ts": [
+    [
+      108,
+      "nmem-governance-messages"
+    ]
+  ],
+  "src/shared/db/migrations/122-usage-cumulative-snapshots.ts": [
+    [
+      122,
+      "usage-cumulative-snapshots"
+    ]
+  ],
+  "src/shared/db/migrations/123-usage-history-correction.ts": [
+    [
+      123,
+      "usage-history-correction"
+    ]
+  ],
+  "src/shared/db/migrations/124-dashboard-auth-fallbacks.ts": [
+    [
+      124,
+      "dashboard-auth-fallbacks"
+    ]
+  ],
+  "src/shared/db/migrations/125-issue-inspections.ts": [
+    [
+      125,
+      "issue-inspections"
+    ]
+  ],
+  "src/shared/db/migrations/126-issue-inspection-coverage.ts": [
+    [
+      126,
+      "issue-inspection-coverage"
+    ]
+  ],
+  "src/shared/db/migrations/129-work-item-reviews.ts": [
+    [
+      129,
+      "work-item-reviews"
+    ]
+  ],
+  "src/shared/db/migrations/130-messaging-group-disabled.ts": [
+    [
+      130,
+      "messaging-group-disabled"
+    ]
+  ],
+  "src/shared/db/migrations/131-issue-inspection-model.ts": [
+    [
+      131,
+      "issue-inspection-model"
+    ]
+  ],
+  "src/shared/db/migrations/132-learning-summary-internal-refs.ts": [
+    [
+      132,
+      "learning-summary-internal-refs"
+    ]
+  ],
+  "src/shared/db/migrations/137-drop-agent-group-outlet-rules.ts": [
+    [
+      137,
+      "drop-agent-group-outlet-rules"
+    ]
+  ],
+  "src/shared/db/migrations/138-drop-container-config-auth-model-mirrors.ts": [
+    [
+      138,
+      "drop-container-config-auth-model-mirrors"
+    ]
+  ],
+  "src/shared/db/migrations/139-group-config-single-source.ts": [
+    [
+      139,
+      "group-config-single-source"
+    ]
+  ],
+  "src/shared/db/migrations/140-chronicle-voice-sessions.ts": [
+    [
+      140,
+      "chronicle-voice-sessions"
+    ]
+  ],
+  "src/shared/db/migrations/140-inbound-text-copies.ts": [
+    [
+      140,
+      "inbound-text-copies"
+    ]
+  ],
+  "src/shared/db/migrations/141-email-digest-chat-soul.ts": [
+    [
+      141,
+      "email-digest-chat-soul"
+    ]
+  ],
+  "src/shared/db/migrations/142-chronicle-voice-session-mode.ts": [
+    [
+      142,
+      "chronicle-voice-session-mode"
+    ]
+  ],
+  "src/shared/db/migrations/module-agent-to-agent-destinations.ts": [
+    [
+      4,
+      "agent-destinations"
+    ]
+  ],
+  "src/shared/db/migrations/module-approvals-pending-approvals.ts": [
+    [
+      3,
+      "pending-approvals"
+    ]
+  ],
+  "src/shared/db/migrations/module-approvals-title-options.ts": [
+    [
+      7,
+      "pending-approvals-title-options"
+    ]
+  ]
+}

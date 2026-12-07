@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Ask'
+  short_description: 'Guided three-question article discussion'
+  default_prompt: 'Use /ask to discuss this article through three focused questions.'

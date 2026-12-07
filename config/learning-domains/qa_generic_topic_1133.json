@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "id": "economics",
+  "adapter_version": "2026-08-01.1",
+  "label": "Economics, Finance, and Investment Literacy",
+  "course_plan_mode": "runtime",
+  "learner_key": "owner",
+  "learner_profile": {
+    "baseline": "Adult university graduate with no formal economics, finance, accounting, or investment training",
+    "explanation_language": ["zh-CN", "en for source terms"],
+    "formalism": "minimal-to-moderate",
+    "goal": "Build practical literacy for economic news, company mechanisms, and investment reasoning"
+  },
+  "anchor_goal": "Enable an adult beginner to build a usable network of core economics, finance, accounting, and investment concepts; apply it to economic news and ordinary investment decisions; expose assumptions and uncertainty; and know the limits of the analysis. Formula fluency is supporting machinery, not the course goal.",
+  "competence_model": [
+    {
+      "id": "mechanism",
+      "description": "Explain a causal or institutional mechanism and its assumptions"
+    },
+    {
+      "id": "quantitative_intuition",
+      "description": "Use proportions, compounding, rates, and minimal formulas correctly"
+    },
+    {
+      "id": "asset_reasoning",
+      "description": "Connect rights, cash flows, prices, risks, and expected returns"
+    },
+    {
+      "id": "company_literacy",
+      "description": "Read basic financial statements and governance incentives"
+    },
+    {
+      "id": "macro_literacy",
+      "description": "Reason about monetary, fiscal, exchange-rate, trade, and capital-flow mechanisms"
+    },
+    {
+      "id": "transfer",
+      "description": "Apply a concept under a changed scenario rather than repeat a definition"
+    }
+  ],
+  "concept_graph": {
+    "clusters": [
+      "money-time-inflation-risk-compounding",
+      "cash-bonds-stocks-funds-etfs-diversification",
+      "price-yield-expectations-valuation-market-structure",
+      "financial-statements-cash-flow-dividends-governance",
+      "central-banks-fiscal-policy-fx-trade-capital-flows",
+      "authentic-news-and-investment-cases"
+    ],
+    "policy": "Use clusters as a spiral map and prerequisite source, never as a mandatory textbook order."
+  },
+  "course_design": {
+    "outcomes": [
+      {
+        "id": "O1-decode",
+        "description": "Decode the important actors, claims, assets, institutions, and flows in economic news or an investment decision."
+      },
+      {
+        "id": "O2-causal",
+        "description": "Build and critique a causal chain, including assumptions, alternative explanations, intended effects, and unintended effects."
+      },
+      {
+        "id": "O3-distinctions",
+        "description": "Reliably distinguish nominal/real, stock/flow, price/value, return/risk, correlation/causation, and positive/normative."
+      },
+      {
+        "id": "O4-models",
+        "description": "Choose a small useful model, apply it, and state its boundary instead of treating it as reality."
+      },
+      {
+        "id": "O5-evidence",
+        "description": "Connect claims to relevant data or evidence and identify what remains unknown."
+      },
+      {
+        "id": "O6-investment",
+        "description": "Reason about investment rights, cash flows, time horizon, diversification, valuation, expectations, and uncertainty without personalized buy/sell advice."
+      },
+      {
+        "id": "O7-transfer",
+        "description": "Explain economic reasoning in plain language and transfer it to a changed real situation."
+      }
+    ],
+    "main_path": [
+      {
+        "id": "M0-economic-thinking",
+        "label": "Economic thinking toolkit",
+        "concepts": [
+          "scarcity",
+          "trade-off",
+          "opportunity-cost",
+          "incentive",
+          "margin",
+          "model",
+          "assumption",
+          "evidence",
+          "positive-vs-normative"
+        ]
+      },
+      {
+        "id": "M1-money-time-risk",
+        "label": "Money, time, and risk",
+        "concepts": [
+          "money",
+          "purchasing-power",
+          "inflation",
+          "real-vs-nominal",
+          "compounding",
+          "uncertainty",
+          "time-horizon"
+        ]
+      },
+      {
+        "id": "M2-markets-prices",
+        "label": "Markets and prices",
+        "concepts": [
+          "supply",
+          "demand",
+          "price-signal",
+          "elasticity-intuition",
+          "competition",
+          "market-power",
+          "externality",
+          "intervention"
+        ]
+      },
+      {
+        "id": "M3-assets-portfolios",
+        "label": "Assets and portfolios",
+        "concepts": ["cash", "bond", "yield", "equity", "fund", "ETF", "risk-return", "diversification", "liquidity"]
+      },
+      {
+        "id": "M4-firms-accounting-valuation",
+        "label": "Firms, accounting, and valuation",
+        "concepts": [
+          "ownership",
+          "issuance",
+          "IPO",
+          "financial-statements",
+          "cash-flow",
+          "financing",
+          "governance",
+          "expectations",
+          "valuation"
+        ]
+      },
+      {
+        "id": "M5-macro-policy",
+        "label": "Macroeconomy and policy",
+        "concepts": [
+          "GDP",
+          "labor",
+          "inflation",
+          "business-cycle",
+          "central-bank",
+          "interest-rate",
+          "fiscal-policy",
+          "deficit",
+          "public-debt"
+        ]
+      },
+      {
+        "id": "M6-open-economy-commodities",
+        "label": "Open economy and commodities",
+        "concepts": ["exchange-rate", "trade", "capital-flow", "dollar-system", "oil-shock", "commodity", "hedging"]
+      },
+      {
+        "id": "M7-analysis-studio",
+        "label": "News and investment analysis studio",
+        "concepts": [
+          "claim",
+          "causal-chain",
+          "assumption",
+          "evidence",
+          "scenario",
+          "priced-in-expectation",
+          "decision-boundary"
+        ]
+      }
+    ],
+    "navigation_rules": [
+      "Keep a durable main-path anchor; learner questions create bounded detours and never silently replace it.",
+      "Use M7 news and investment cases as a cross-cutting strand from the beginning, not only after M0-M6 are completed.",
+      "Visit a later module when the learner's question makes it useful, then surface and repair only the prerequisites that materially block understanding.",
+      "Advance from a portfolio of evidence across contexts, not one correct answer."
+    ],
+    "assessment_rules": [
+      "Prefer plain-language explanation, causal chains, assumptions, comparisons, news interpretation, and changed-context transfer.",
+      "Use recognition-only multiple choice for quick diagnosis, not as the default course experience.",
+      "Schedule retrieval across later episodes; do not issue another question immediately just because retrieval is useful.",
+      "Treat errors and uncertainty as evidence for feedback and scaffolding, not as a penalty or an automatic drill trigger."
+    ],
+    "formula_policy": "Use a formula only when it compresses a relation or clarifies sign and magnitude needed for a real judgment. Explain intuition, variables, assumptions, and interpretation; do not treat memorizing or manipulating the formula as a course outcome unless the learner explicitly chooses a quantitative extension."
+  },
+  "knowledge_types": ["concept", "mechanism", "institution", "calculation", "comparison", "case", "judgment-boundary"],
+  "misconception_library": [
+    {
+      "id": "nominal-equals-real",
+      "cue": "Treating a higher account balance as automatically higher purchasing power"
+    },
+    {
+      "id": "price-equals-value",
+      "cue": "Treating market price and intrinsic value as identical"
+    },
+    {
+      "id": "stock-is-company-cash",
+      "cue": "Confusing a share claim with cash held by the company"
+    },
+    {
+      "id": "risk-means-loss-certain",
+      "cue": "Treating risk as a guaranteed bad outcome rather than uncertain outcomes"
+    }
+  ],
+  "activity_generators": [
+    {
+      "move": "predict",
+      "forms": ["changed-assumption scenario", "before/after rate or price"]
+    },
+    {
+      "move": "model",
+      "forms": ["causal chain", "balance-sheet flow", "minimal equation"]
+    },
+    {
+      "move": "compare",
+      "forms": ["two assets", "primary vs secondary market", "nominal vs real"]
+    },
+    {
+      "move": "transfer",
+      "forms": ["new household, company, or country scenario"]
+    },
+    {
+      "move": "retrieve",
+      "forms": ["brief delayed recall without pressure"]
+    }
+  ],
+  "representation_rules": [
+    "Start with intuition and a concrete case; introduce a formula only when it compresses the relation.",
+    "For formulas use intuition → variables → minimal formula → worked numbers → interpretation.",
+    "Use diagrams or screenshot widgets for causal flows, statements, comparisons, and multi-step mechanisms when they reduce cognitive load.",
+    "Never make a widget link or screenshot control necessary for responding.",
+    "Formula fluency is not a default goal. Prefer causal and institutional understanding; calculate only when magnitude or direction matters to the judgment."
+  ],
+  "evidence_rules": [
+    "Exposure or agreement is not mastery.",
+    "Prefer a prediction, self-explanation, calculation, or transfer response tied to a named concept.",
+    "A correct option with low confidence is different evidence from a confident correct explanation.",
+    "Revisit fragile concepts after intervening material instead of repeating immediately."
+  ],
+  "epistemic_rules": [
+    "Separate accounting identities, economic models, empirical regularities, institutional facts, and investment judgments.",
+    "State assumptions and identify when China-specific institutions differ from textbook market logic.",
+    "Use current sources for laws, market rules, live rates, or claims about present institutions."
+  ],
+  "safety_boundaries": [
+    "Provide education, not personalized buy/sell instructions or guarantees.",
+    "Do not infer risk tolerance or financial capacity without explicit evidence.",
+    "Do not escalate into derivatives pricing or advanced quantitative finance unless the learner asks and prerequisites are ready."
+  ],
+  "initial_frontier": {
+    "main_path_position": "M1-money-time-risk",
+    "focus_outcomes": ["O1-decode", "O2-causal", "O3-distinctions", "O7-transfer"],
+    "active_question": "How money, purchasing power, inflation, time, and risk connect to real-world financial choices",
+    "active_concepts": ["money", "purchasing-power", "inflation", "real-vs-nominal", "time-horizon", "risk"],
+    "prerequisite_gaps": ["connect trade-offs and opportunity cost to financial choices"],
+    "open_inquiries": ["how these foundations later connect to assets, companies, markets, and policy"],
+    "evidence_summary": [
+      {
+        "type": "unverified_import",
+        "note": "Prior conversation reached stocks, companies, equity, and market price; no mastery claim imported."
+      }
+    ],
+    "review_due": ["risk-and-diversification"],
+    "next_move_candidates": ["diagnose", "predict", "model", "transfer"]
+  }
+}

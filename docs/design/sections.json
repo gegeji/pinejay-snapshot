@@ -1,0 +1,11 @@
+{
+  "sections": [
+    { "id": "guide", "title": "入门", "order": 1, "collection": "system" },
+    { "id": "reference-architecture", "title": "架构与扩展", "order": 5, "collection": "system" },
+    { "id": "system-foundations", "title": "系统基础", "order": 10, "collection": "system" },
+    { "id": "system-domains", "title": "领域子系统", "order": 20, "collection": "system" },
+    { "id": "system-capabilities", "title": "工具与协作", "order": 30, "collection": "system" },
+    { "id": "system-operations", "title": "运维与开发", "order": 40, "collection": "system" },
+    { "id": "operations-live", "title": "活动登记", "order": 310, "collection": "operations" }
+  ]
+}
